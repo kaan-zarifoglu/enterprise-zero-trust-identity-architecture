@@ -61,6 +61,15 @@ Capture the exit code immediately after Terraform. Exit code 0 means no changes,
 - Screenshots 05-08 retain the portfolio owner display name and redact email addresses. Display names alone do not prove immutable identity; no independent owner object-ID comparison is claimed.
 - Updated screenshot 13 includes the full plan context and exit code 0. Identity and group IDs are visibly redacted. State lock acquisition and release are also visible; this does not establish backend recovery or cross-container access isolation.
 
+## Output update follow-up
+
+After the initial screenshot-backed deployment verification, the security_groups output was added with object_id and display_name for each stable group key.
+
+- The operator reported a plan containing only output changes, a successful apply and a subsequent idempotency exit code of 0.
+- A read-only terraform output check independently confirmed that the persisted output contains exactly the four expected keys, matching display names and GUID-shaped object IDs. Actual IDs were not included in the verification summary.
+- Terraform formatting and configuration validation passed for the output addition.
+- Screenshot 13 remains the original deployment evidence and was not replaced. No screenshot or raw plan output for the later idempotency run was supplied; the post-output idempotency result is operator-reported, not independently plan-verified.
+
 ## Evidence sanitisation
 
 - Redact tenant, subscription, object and client IDs and personal email addresses / UPNs before placing screenshots here.
