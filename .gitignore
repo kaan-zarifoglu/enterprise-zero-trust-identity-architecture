@@ -1,0 +1,38 @@
+# Terraform state, plans and local configuration
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.plan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+backend.hcl
+backend.local.hcl
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+# Commit .terraform.lock.hcl when providers are resolved.
+
+# Credentials, private planning, and unsanitised evidence
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+private/
+evidence/raw/
+docs/architecture/diagrams/source.local.md
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

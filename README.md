@@ -1,6 +1,6 @@
 # Enterprise Zero Trust Identity Architecture
 
-**Microsoft Entra ID � Zero Trust � IAM � Terraform � Identity Governance**
+**Microsoft Entra ID · Zero Trust · IAM · Terraform · Identity Governance**
 
 > Independent Cloud Security Engineering portfolio | Planning and repository foundation | No identity controls deployed or validated in this repository yet.
 
