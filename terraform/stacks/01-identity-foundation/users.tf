@@ -9,7 +9,7 @@ resource "azuread_user" "pilot_employee" {
   usage_location          = var.pilot_usage_location
   password                = var.pilot_initial_password
   mail_nickname           = "zt-pilot-01"
-  account_enabled         = false
+  account_enabled         = true
   force_password_change   = true
   disable_strong_password = false
 

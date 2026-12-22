@@ -1,10 +1,10 @@
 # 01 - Identity Foundation
 
-**Status:** Four population security groups and a disabled cloud-only pilot user have been deployed and verified within the documented scopes. See [T-02](../../../evidence/T-02-identity-foundation/README.md) and [T-03](../../../evidence/T-03-pilot-identity-readiness/README.md). Dedicated group-based P2 licensing, pilot inheritance and final no-change plan with exit code 0 are verified; see [T-04](../../../evidence/T-04-group-based-licensing/README.md).
+**Status:** Four population security groups and a cloud-only pilot user have been deployed and verified within the documented scopes. See [T-02](../../../evidence/T-02-identity-foundation/README.md) and [T-03](../../../evidence/T-03-pilot-identity-readiness/README.md). Dedicated group-based P2 licensing, pilot inheritance and final no-change plan with exit code 0 are verified; see [T-04](../../../evidence/T-04-group-based-licensing/README.md).
 
 ## Scope
 
-Manage non-role-assignable population groups and a controlled disabled pilot identity. Extend the root with a dedicated entitlement group and group-based P2 licensing in reviewed stages. No Azure RBAC, directory-role or Conditional Access policy changes are part of this licensing task.
+Manage non-role-assignable population groups and a dedicated pilot identity. Extend the root with a dedicated entitlement group and group-based P2 licensing in reviewed stages. No Azure RBAC, directory-role or Conditional Access policy changes are part of this licensing task.
 
 The groups provide future policy targets and governance boundaries. Group creation alone does not enforce Zero Trust. The existing tenant and Landing Zone groups remain outside this root's ownership.
 
@@ -35,7 +35,7 @@ Object IDs are identifiers rather than credentials. Redact their actual values f
 
 azuread_group.license_entra_p2 in license_groups.tf manages grp-zt-license-entra-p2 with exactly the pilot as a direct member. azuread_group_license.entra_p2 in licensing.tf assigns the product selected by var.entra_p2_sku_id. The SKU was resolved through Microsoft Graph into ignored local configuration. No direct user licence assignment is declared.
 
-Graph verifies the group-sourced Active P2 assignment, no direct P2 assignment and successful relevant P1/P2 service plans. The final [T-04 report](../../../evidence/T-04-group-based-licensing/08-group-licensing-idempotency.txt) records seven refreshed resources, no changes and exit code 0. The pilot remains disabled; authentication onboarding and applicable Conditional Access policies require review before activation.
+Graph verifies the group-sourced Active P2 assignment, no direct P2 assignment and successful relevant P1/P2 service plans. The final [T-04 report](../../../evidence/T-04-group-based-licensing/08-group-licensing-idempotency.txt) records seven refreshed resources, no changes and exit code 0. The pilot was subsequently enabled, registered Microsoft Authenticator and completed a sign-in without TAP. The refreshed post-activation plan reported zero changes and exit code 0. See [T-05](../../../evidence/T-05-pilot-authentication-onboarding/README.md) for the onboarding evidence. MFA enforcement remains a separate test.
 
 The security_groups output still exposes only the four population groups. Use the licensing group resource directly inside this root; a dedicated exported licensing interface can be added when a consumer requires it.
 

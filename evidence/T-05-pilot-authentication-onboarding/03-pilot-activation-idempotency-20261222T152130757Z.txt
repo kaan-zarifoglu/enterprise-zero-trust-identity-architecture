@@ -1,0 +1,20 @@
+Terraform identity foundation idempotency - sanitised evidence
+Recorded (UTC): 2026-12-22 15:21:52
+Stack: terraform/stacks/01-identity-foundation
+Configuration: working tree at execution time
+Command: terraform plan -json -input=false -detailed-exitcode -no-color
+Terraform version: 1.14.4
+Terraform detailed exit code: 0
+Planned resources: add=0, change=0, remove=0, import=0
+Completed refresh events: 7
+Diagnostic errors: 0; warnings: 0
+Unparsed events: 0
+Result: PASS
+PASS requires exit 0, supported JSON UI, a zero-change plan summary and no errors or unparsed output.
+Counts of -1 mean no valid change summary was available.
+FAIL means changes detected; ERROR means the result could not be verified. Do not apply based on this helper.
+Only allowlisted status/count fields are published; no raw messages, resource values, IDs, UPNs or passwords.
+Raw stdout/stderr were captured in memory only. No binary plan or raw-output file was requested.
+Default refresh is enabled. Inherited TF_CLI_ARGS flags and Terraform debug logging are disabled for the child.
+Normal remote-state read/locking and local Terraform backend/cache activity can still occur.
+The initial password remains in Terraform state under the existing lab design; this helper does not change that.
