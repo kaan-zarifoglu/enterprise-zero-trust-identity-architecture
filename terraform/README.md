@@ -1,6 +1,6 @@
 # Terraform
 
-The stack directories reserve independent root-module boundaries. The [bootstrap root](00-bootstrap/) contains the initial provider, variable and metadata-lookup scaffold. No managed resources or operational stacks have been deployed.
+The [bootstrap root](00-bootstrap/) manages the project state boundary. The deployed [identity foundation](stacks/01-identity-foundation/) manages the pilot identity, groups and lab enterprise application. The [Conditional Access root](stacks/03-conditional-access/) prepares the pilot MFA policy in Report-only mode and uses a separate state key.
 
 Before writing a root module, confirm the applicable identity licences, access permissions, provider capabilities, backend design and the ownership boundary with the existing Landing Zone. Use distinct state keys; reuse of platform resources must not create duplicate Terraform ownership.
 
