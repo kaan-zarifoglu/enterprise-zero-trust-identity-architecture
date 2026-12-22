@@ -1,0 +1,22 @@
+Updated P2 capacity review - sanitised
+
+The operator reported releasing a P2 seat from a retired lab user.
+A fresh Microsoft Graph subscribedSkus read confirmed:
+SKU: AAD_PREMIUM_P2
+Status: Enabled
+Enabled seats: 2
+Consumed seats: 1
+Available seats: 1
+
+The actual product SKU ID was resolved through Microsoft Graph and stored only
+in ignored local terraform.tfvars as pilot_p2_sku_id. The provider schema has no
+subscribed-SKU lookup data source, so a validated input is used without adding
+another provider. Variable validation checks syntax only; product identity and
+capacity were checked independently through Graph.
+
+The assistant did not remove the former assignment or validate that retired
+account's dependencies. No pilot licence assignment has been deployed for this
+step. Seat availability can change before apply. Historical inventory in file
+12 is retained as the earlier observation and is superseded for capacity by this
+readback.
+Recorded (UTC): 2026-12-22 14:08:46

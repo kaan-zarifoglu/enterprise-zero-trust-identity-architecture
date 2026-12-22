@@ -1,0 +1,25 @@
+Pilot licensing membership preflight - sanitised
+Recorded (UTC): 2026-12-22 14:44:50
+Tenant context matched local configuration.
+Target group: grp-zt-license-entra-p2
+Current direct members: 0
+Target group is Entra role assignable: False
+Transitive parent groups: 0
+Pilot account enabled: False
+Pilot usage location: DE
+Pilot assigned licence count: 0
+Free enabled P2 seats: 1
+Target group has exactly expected P2 with no disabled plans: True
+Group application-role assignments: 0
+Group direct Entra role assignments: 0
+CA policies explicitly including this group (all states): 0
+CA policies explicitly excluding this group (all states): 0
+Enabled CA policies including All users (not full applicability evaluation): 1
+Group active Azure RBAC - sandbox-dev: 0
+Group active Azure RBAC - sub-platform-connectivity: 0
+Group active Azure RBAC - sub-platform-management: 0
+Group active Azure RBAC - sub-platform-security: 0
+Group active Azure RBAC - sub-workload-corp-prod: 0
+Scope: visible enabled subscriptions in the configured tenant. Active RBAC includes child and inherited scopes for this group principal.
+Not a complete policy applicability, PIM, external application or data-plane access audit. Failures are not empty results.
+Pilot activation remains outside this step. No membership, permission or licence changes were performed. Actual identifiers omitted.

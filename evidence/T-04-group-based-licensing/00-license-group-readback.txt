@@ -1,0 +1,16 @@
+Stage one licence group readback - sanitised
+Recorded (UTC): 2026-12-22 14:21:38
+Source: Microsoft Graph v1.0; tenant context matched local configuration.
+Display name: grp-zt-license-entra-p2
+Description: Approved users entitled to Microsoft Entra ID P2 through group-based licensing.
+Security enabled: True
+Mail enabled: False
+Entra role assignability: False
+Group types count: 0
+Owner count: 1
+Owner matches signed-in lab user by object ID: True
+Direct member count: 0
+Assigned product licence count: 0
+Stage one readback checks passed: True
+Actual group, user and tenant identifiers are omitted.
+No licence inheritance, licence provisioning, role-assignment absence across external systems or idempotency is established by this readback.

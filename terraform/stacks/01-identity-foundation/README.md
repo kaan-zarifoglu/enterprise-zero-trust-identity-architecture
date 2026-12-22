@@ -1,10 +1,10 @@
 # 01 - Identity Foundation
 
-**Status:** Four Entra security groups deployed according to the operator (4 added, 0 changed, 0 destroyed). Portal screenshots verify properties, single user ownership and empty direct membership. A repeat plan refreshed all four managed groups and reported no changes with detailed exit code 0. See [T-02](../../../evidence/T-02-identity-foundation/README.md).
+**Status:** Four population security groups and a disabled cloud-only pilot user have been deployed and verified within the documented scopes. See [T-02](../../../evidence/T-02-identity-foundation/README.md) and [T-03](../../../evidence/T-03-pilot-identity-readiness/README.md). Dedicated group-based P2 licensing, pilot inheritance and final no-change plan with exit code 0 are verified; see [T-04](../../../evidence/T-04-group-based-licensing/README.md).
 
 ## Scope
 
-Create a small set of non-role-assignable, assigned-membership security groups for the fictional enterprise and its controlled lab pilot. Do not assign any Azure RBAC roles, directory roles, licences, Conditional Access policy or external permissions in this initial task.
+Manage non-role-assignable population groups and a controlled disabled pilot identity. Extend the root with a dedicated entitlement group and group-based P2 licensing in reviewed stages. No Azure RBAC, directory-role or Conditional Access policy changes are part of this licensing task.
 
 The groups provide future policy targets and governance boundaries. Group creation alone does not enforce Zero Trust. The existing tenant and Landing Zone groups remain outside this root's ownership.
 
@@ -30,3 +30,13 @@ The output configuration was added after the initial deployment verification. Th
 Within this root, reference resources directly, for example `azuread_group.security_groups["ca_pilot"].object_id`. Other roots do not receive outputs automatically; cross-root consumption requires a separately designed integration.
 
 Object IDs are identifiers rather than credentials. Redact their actual values from public evidence. Do not expose the complete resource objects as outputs.
+
+## Group-based licensing
+
+azuread_group.license_entra_p2 in license_groups.tf manages grp-zt-license-entra-p2 with exactly the pilot as a direct member. azuread_group_license.entra_p2 in licensing.tf assigns the product selected by var.entra_p2_sku_id. The SKU was resolved through Microsoft Graph into ignored local configuration. No direct user licence assignment is declared.
+
+Graph verifies the group-sourced Active P2 assignment, no direct P2 assignment and successful relevant P1/P2 service plans. The final [T-04 report](../../../evidence/T-04-group-based-licensing/08-group-licensing-idempotency.txt) records seven refreshed resources, no changes and exit code 0. The pilot remains disabled; authentication onboarding and applicable Conditional Access policies require review before activation.
+
+The security_groups output still exposes only the four population groups. Use the licensing group resource directly inside this root; a dedicated exported licensing interface can be added when a consumer requires it.
+
+For post-deployment checks, run scripts/Invoke-IdentityIdempotencyCheck.ps1 as documented in [scripts](../../../scripts/README.md). It generates sanitised text evidence without manual screenshot redaction. The same pilot initial password is entered privately; it remains in existing Terraform state under the lab design.

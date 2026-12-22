@@ -1,2 +1,11 @@
 # Copy to terraform.tfvars and replace the placeholder locally.
 tenant_id = "00000000-0000-0000-0000-000000000000"
+
+# Pilot inputs: replace with the verified managed tenant domain and actual location.
+pilot_domain_name    = "replacewithtenant.onmicrosoft.com"
+pilot_usage_location = "DE" # Example only; use the pilot user's actual usage location.
+
+# Supply pilot_initial_password privately at runtime, never in this example or Git.
+
+# Resolve the enabled AAD_PREMIUM_P2 product SKU in the approved tenant.
+entra_p2_sku_id = "00000000-0000-0000-0000-000000000000"

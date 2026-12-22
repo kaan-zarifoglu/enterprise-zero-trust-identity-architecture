@@ -1,0 +1,49 @@
+Pilot PIM and Azure RBAC review - sanitised
+
+Reviewed portal evidence:
+02-pilot-active-directory-roles.png: Active assignments tab, No results.
+03-pilot-eligible-directory-roles.png: Eligible assignments tab, No results.
+Both images identify the intended pilot user and show empty role-search fields.
+These portal observations supplement the earlier API read limitation in file 07.
+
+PIM for Groups:
+assignmentScheduleInstances: blocked by missing delegated permission scope.
+eligibilityScheduleInstances: blocked by missing delegated permission scope.
+Neither failed request establishes an empty assignment result.
+Active/eligible Member AND Owner review remains pending in the admin portal.
+
+Azure active RBAC query:
+az role assignment list --all --include-inherited --assignee-object-id <pilot-id>
+  --subscription <subscription-id> --fill-principal-name false
+  --fill-role-definition-name false
+
+Azure eligible-role query:
+GET /subscriptions/<subscription-id>/providers/Microsoft.Authorization/
+  roleEligibilityScheduleInstances?api-version=2020-10-01
+Query parameter: $filter=principalId eq '<pilot-id>'
+The documented filter covers direct-principal instances at, above and below
+that subscription scope. All responses were successful with empty value arrays
+and no pagination link.
+
+Subscription                       Active direct RBAC   Eligible direct instances
+sandbox-dev                        0                    0
+sub-platform-connectivity          0                    0
+sub-platform-management            0                    0
+sub-platform-security              0                    0
+sub-workload-corp-prod              0                    0
+
+Scope and limitations:
+- These are the five enabled subscriptions visible to the authenticated session
+  in the configured tenant. No tenant-wide completeness claim is made.
+- Active RBAC includes subscription, child-resource and inherited assignments
+  for the direct pilot principal; group-assignee grants were not independently
+  enumerated. The earlier Graph readback found no current transitive groups.
+- Eligible PIM group membership or ownership could create future access paths;
+  that check remains open. Ordinary group ownership was not audited here.
+- Unrelated management-group branches and inaccessible subscriptions are not
+  covered by these subscription-scoped checks.
+- Resource data-plane ACLs, application roles, other tenant-wide user permissions
+  and service-specific authorisation are outside this review.
+- No permission grants, role assignments, PIM activations or user activation
+  were performed. Actual tenant, principal and subscription IDs are omitted.
+Review recorded (UTC): 2026-12-22 13:45:01

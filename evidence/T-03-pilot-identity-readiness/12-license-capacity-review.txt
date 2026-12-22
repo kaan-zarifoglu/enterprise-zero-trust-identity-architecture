@@ -1,0 +1,23 @@
+Pilot licence capacity review - sanitised
+Source: Microsoft Graph v1.0 subscribedSkus in the configured lab tenant.
+Tenant context matched local configuration before querying.
+
+SKU                     Status      Enabled seats   Consumed seats   Spare enabled seats
+AAD_PREMIUM_P2          Enabled     2               2                0
+Microsoft_Entra_Suite   Enabled     25              2                23
+INTUNE_A                Suspended   0               2                None usable
+
+AAD_PREMIUM_P2 returned AAD_PREMIUM and AAD_PREMIUM_P2 plans with Success status.
+Suite returned AAD_PREMIUM_P2 and Entra_Identity_Governance with Success status.
+Plan availability does not waive product prerequisite licensing.
+No separate spare P1/P2 base entitlement was identified in the returned SKUs.
+The pilot had no assigned licences in the prior account readback and screenshot 05.
+
+Microsoft documentation states that Entra Suite requires Entra ID P1 or a
+package including P1. The spare Suite quantity is not proof of pilot readiness.
+No licence assignment, reassignment, purchase or trial activation was performed.
+No claim is made about trial duration, contractual billing or user-level plan
+provisioning for this unlicensed pilot.
+
+Reference: https://learn.microsoft.com/en-us/entra/fundamentals/licensing
+Recorded (UTC): 2026-12-22 14:02:06

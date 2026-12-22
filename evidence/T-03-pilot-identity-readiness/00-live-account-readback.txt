@@ -1,0 +1,20 @@
+Pilot account live readback - sanitised
+Source: scoped Microsoft Graph v1.0 GET requests in the configured lab tenant.
+Tenant context: matched local configuration before querying.
+
+Display name: ZT Pilot Employee 01
+Account enabled: false
+User type: Member
+On-premises sync enabled: null (not currently synchronised)
+Usage location: DE
+Force password change next sign-in: true
+Assigned licence count: 0
+Direct group membership count: 0
+Directory role objects returned by memberOf: 0
+Password policies: null (no positive password-strength assertion inferred)
+
+Limitations: No full active/eligible directory role audit, Azure RBAC audit,
+authentication-method readiness, sign-in test, Conditional Access review or
+Terraform idempotency test is established by this readback. The password itself
+was not retrieved. Actual UPN and tenant/object identifiers are omitted.
+Readback recorded (UTC): 2026-12-22 13:28:29

@@ -1,0 +1,17 @@
+Stage two group P2 licence readback - sanitised
+Recorded (UTC): 2026-12-22 14:36:16
+Source: Microsoft Graph v1.0 GET requests; tenant matched local configuration.
+Group: grp-zt-license-entra-p2
+Assigned product: AAD_PREMIUM_P2
+Assigned product count: 1
+Disabled service plan count: 0
+Direct member count: 0
+Pilot account enabled: False
+Pilot assigned licence count: 0
+Observed P2 enabled seats: 2
+Observed P2 consumed seats: 1
+Observed P2 available seats: 1
+Stage two group assignment readback: PASS.
+No pilot inheritance or user service-plan provisioning is established.
+Idempotency remains a separate operator-run test.
+Actual tenant, group, user and product identifiers omitted.

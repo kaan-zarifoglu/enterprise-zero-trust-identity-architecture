@@ -45,3 +45,46 @@ variable "security_groups" {
     error_message = "Use unique lowercase grp-zt- group names and non-empty descriptions."
   }
 }
+variable "pilot_domain_name" {
+  description = "Verified, managed Entra domain for the dedicated cloud-only pilot account; prefer the tenant onmicrosoft.com domain."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^[a-z0-9]+([.-][a-z0-9]+)*[.][a-z]{2,}$", var.pilot_domain_name))
+    error_message = "Provide a lowercase verified managed domain without an @ sign or UPN prefix. Domain verification must be checked separately."
+  }
+}
+
+variable "pilot_usage_location" {
+  description = "Actual pilot user usage location as an ISO 3166-1 alpha-2 country code; required before future licence assignment."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^[A-Z]{2}$", var.pilot_usage_location))
+    error_message = "Provide the actual two-letter uppercase usage location. This syntax check does not validate country availability."
+  }
+}
+
+variable "pilot_initial_password" {
+  description = "Initial pilot password supplied privately at runtime. Sensitive CLI handling does not prevent storage in Terraform state and saved plans."
+  type        = string
+  sensitive   = true
+  nullable    = false
+
+  validation {
+    condition     = length(var.pilot_initial_password) >= 20 && length(var.pilot_initial_password) <= 256
+    error_message = "Use a unique initial password of 20 to 256 characters that also satisfies the tenant password policy."
+  }
+}
+variable "entra_p2_sku_id" {
+  description = "Product SKU ID verified as AAD_PREMIUM_P2 in the approved tenant for group-based licensing. Recheck capacity before enrolling users."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", var.entra_p2_sku_id)) && var.entra_p2_sku_id != "00000000-0000-0000-0000-000000000000"
+    error_message = "Provide the verified P2 product SKU GUID. Syntax validation does not establish product identity or available seats."
+  }
+}

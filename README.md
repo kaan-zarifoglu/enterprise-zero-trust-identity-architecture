@@ -2,13 +2,13 @@
 
 **Microsoft Entra ID · Zero Trust · IAM · Terraform · Identity Governance**
 
-> Independent Cloud Security Engineering portfolio | Planning and repository foundation | No identity controls deployed or validated in this repository yet.
+> Independent Cloud Security Engineering portfolio | State bootstrap, identity groups, disabled pilot and group-based P2 licensing implemented with scoped verification. Conditional Access enforcement, privileged access and governance workflows remain planned.
 
 ## Overview
 
 This project will design and validate a Zero Trust identity architecture for a fictional enterprise, with emphasis on least privilege, secure authentication, Conditional Access, privileged access, identity governance and workload identities.
 
-It builds on the [Enterprise Azure Secure Landing Zone](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone). The existing platform and tenant will be reviewed before reuse. Deployment boundaries, available licences, recovery paths, and Terraform state ownership must be agreed before changes are made.
+It builds on the [Enterprise Azure Secure Landing Zone](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone). The lab reuses the existing backend storage account with a separate identity state container. Bootstrap, identity foundation and group-based P2 licensing have scoped evidence; effective cross-container access isolation, backup recovery and sign-in readiness remain unverified.
 
 ## Repository layout
 

@@ -1,0 +1,20 @@
+Stage two evidence review - sanitised
+
+05-group-p2-license.png:
+- Intended group identified.
+- Microsoft Entra ID P2 State Active.
+- Enabled Services 4/4.
+
+05b-group-p2-license-idempotency.png:
+- terraform plan -input=false -detailed-exitcode visible.
+- Refresh includes the user, five groups and azuread_group_license.entra_p2.
+- No changes visible.
+- Printed exit code not visible in the crop.
+
+Operator reported Idempotency Exit Code 0 in chat.
+Evidence attribution: screenshot-supported No changes, operator-reported exit 0.
+No fully screenshot-backed exit-code claim is made for this stage.
+Final membership-stage capture should include the immediately recorded exit code.
+
+No pilot membership or licence inheritance was deployed or tested by this review.
+Recorded (UTC): 2026-12-22 14:41:39

@@ -1,0 +1,31 @@
+Pilot group-based P2 inheritance readback - sanitised
+
+Sources: scoped Microsoft Graph v1.0 GET requests in the configured lab tenant.
+Tenant context matched local configuration before querying.
+
+Membership and licenceDetails readback:
+Group has exactly the pilot as direct member: True
+Pilot account enabled: False
+Pilot usage location: DE
+Direct P2 assignment count: 0
+P2 licenceDetails product count: 1
+AAD_PREMIUM provisioning: Success
+AAD_PREMIUM_P2 provisioning: Success
+
+Assignment-state follow-up:
+P2 assignment-state count: 1
+State: Active
+Raw error marker: None (no error)
+Assignment source matches the licensing group by object ID: True
+Assignment source is direct: False
+Pilot account enabled: False
+
+The API returned error=None as a string, rather than null. The state was Active,
+the source group matched and relevant plans were Success; the None marker is
+recorded explicitly rather than treating it as a provisioning error.
+
+Membership and relevant P1/P2 provisioning: PASS.
+Group-source verification and no unintended direct P2 assignment: PASS.
+No sign-in readiness or Terraform idempotency outcome is established here.
+Actual tenant, group, user and product identifiers omitted.
+Review completed (UTC): 2026-12-22 14:54:01

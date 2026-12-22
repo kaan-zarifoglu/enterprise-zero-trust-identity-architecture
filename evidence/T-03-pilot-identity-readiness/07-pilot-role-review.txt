@@ -1,0 +1,13 @@
+Pilot Entra role review - sanitised
+Recorded (UTC): 2026-12-22 13:37:20
+Tenant context: matched local configuration
+Account enabled: False
+Direct active Entra role assignments returned by roleAssignments: 0
+Transitive current group memberships: 0
+Current role-assignable group memberships: 0
+Eligible Entra roles: NOT TESTED - HTTP 403 PermissionScopeNotGranted.
+The Azure CLI delegated token lacks a required role eligibility read scope.
+PIM-eligible group membership: NOT TESTED.
+Azure RBAC assignments and Azure resource PIM eligibility: NOT TESTED.
+No API permission grants, role changes or user activation were performed.
+No tenant, user or group identifiers are included.
