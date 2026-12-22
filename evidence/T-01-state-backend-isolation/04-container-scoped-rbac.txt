@@ -1,0 +1,16 @@
+Source: scoped local Terraform state readback and configuration validation, 22 December 2026.
+Sanitised summary (no raw state or identifiers included).
+
+container = tfstate-identity
+access_type = private
+role = Storage Blob Data Contributor
+principal_type = User
+scope_matches_new_container = true
+principal_matches_bootstrap_identity = true
+managed_resource_count = 2
+terraform fmt -check = passed
+terraform validate = passed
+
+The live container listing corroborates container existence. The role assignment
+attributes are from the locally stored Terraform provider state; a fresh
+independent Azure RBAC readback and effective access-denial test are pending.

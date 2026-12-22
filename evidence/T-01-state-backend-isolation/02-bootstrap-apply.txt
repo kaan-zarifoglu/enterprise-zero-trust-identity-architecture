@@ -1,0 +1,9 @@
+Source: operator-provided Terraform apply result, 22 December 2026.
+Sanitised summary.
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+state_container_name = tfstate-identity
+state_container_id = [redacted ARM resource ID ending in /blobServices/default/containers/tfstate-identity]
+state_storage_account_name = [redacted]
+
+No raw state file or identifiable tenant/principal data is included.

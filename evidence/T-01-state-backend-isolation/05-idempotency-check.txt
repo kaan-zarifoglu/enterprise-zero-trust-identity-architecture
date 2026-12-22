@@ -1,0 +1,17 @@
+Source: operator-provided Terraform repeat plan, 22 December 2026.
+Sanitised summary (not a raw transcript).
+
+Command: terraform plan -detailed-exitcode
+
+Refreshed managed resources:
+- azurerm_storage_container.identity_state
+- azurerm_role_assignment.identity_state_writer
+
+No changes. Your infrastructure matches the configuration.
+
+PowerShell: $LASTEXITCODE
+0
+
+Result: PASS - no configuration changes proposed after deployment.
+This verifies convergence at the time of the plan, not effective access denial.
+Client configuration and all resource and identity identifiers were excluded.

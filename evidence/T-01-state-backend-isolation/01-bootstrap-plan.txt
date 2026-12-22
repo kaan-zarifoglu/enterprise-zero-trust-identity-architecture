@@ -1,0 +1,14 @@
+Source: operator-provided Terraform plan, 22 December 2026.
+Sanitised summary (not a raw transcript).
+
++ azurerm_storage_container.identity_state
+  name = tfstate-identity
+  container_access_type = private
+  storage_account_id = [redacted existing Landing Zone state storage ARM ID]
+
++ azurerm_role_assignment.identity_state_writer
+  role_definition_name = Storage Blob Data Contributor
+  principal_id = [redacted lab principal object ID]
+  scope = computed from new container
+
+Plan: 2 to add, 0 to change, 0 to destroy.

@@ -49,14 +49,3 @@ variable "state_container_name" {
     error_message = "Use a valid container name distinct from the existing Landing Zone tfstate container."
   }
 }
-
-variable "state_writer_principal_id" {
-  description = "Object (principal) ID of the explicitly authorised identity for access to the new state container."
-  type        = string
-  nullable    = false
-
-  validation {
-    condition     = can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", var.state_writer_principal_id)) && var.state_writer_principal_id != "00000000-0000-0000-0000-000000000000"
-    error_message = "Provide the object ID of the approved state writer, not an application client ID."
-  }
-}

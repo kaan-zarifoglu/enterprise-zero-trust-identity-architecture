@@ -22,8 +22,8 @@ Prepare an isolated Terraform state boundary for the identity architecture befor
 
 ## Status
 
-Scaffold prepared: provider settings, input variables, metadata-only data lookup and implementation placeholders are present. No managed resource has been declared or deployed.
+Bootstrap configuration contains the private container, container-scoped role assignment, provider settings, input variables and metadata-only lookup. Deployment succeeded according to the operator-provided apply result. Live container metadata and local Terraform state checks corroborate the new boundary. See [T-01](../../evidence/T-01-state-backend-isolation/README.md). Configuration validation and the operator-provided repeat plan passed (detailed exit code 0). Effective cross-container access isolation and backup recovery remain unverified; see T-01 for limitations and follow-up.
 
 The bootstrap initially uses local state, which must be protected and backed up. No remote backend is configured here until the independent state boundary is ready. The shared storage account and its existing container remain owned by Project 01.
 
-Copy the example variables to an ignored local terraform.tfvars file and explicitly select the approved state writer. The storage account ID is exposed to the resource implementation as local.state_storage_account_id. Complete main.tf, rbac.tf and outputs.tf before deployment.
+Copy the example variables to an ignored local terraform.tfvars file. Run the initial bootstrap only with the approved lab user in the intended tenant; the role assignment resolves the current authenticated principal through data.azurerm_client_config.current.object_id. Review the resolved principal in the plan before applying. Future automated deployments must use explicitly selected, separately scoped identities. The storage account ID is exposed as local.state_storage_account_id.

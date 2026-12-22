@@ -1,4 +1,4 @@
-# Identify the authenticated operator without assigning any permissions.
+# Resolve the authenticated bootstrap principal; review it before deployment.
 data "azurerm_client_config" "current" {}
 
 # Read ARM resource metadata only. The dedicated storage-account data source

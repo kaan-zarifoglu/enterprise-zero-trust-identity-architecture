@@ -1,0 +1,15 @@
+Source: read-only Azure storage metadata verification following deployment, 22 December 2026.
+Sanitised summary. No state blob contents were read.
+
+Container listing: HTTP 200
+- tfstate
+- tfstate-identity
+
+Existing Project 01 container: HTTP 200
+- 01-governance.terraform.tfstate
+- 02-management.terraform.tfstate
+- 03-security.terraform.tfstate
+- 04-connectivity.terraform.tfstate
+- 05-workload-corp-prod.terraform.tfstate
+
+Result: new container and all five original state keys are present.
