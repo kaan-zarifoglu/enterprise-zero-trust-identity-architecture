@@ -22,4 +22,8 @@ Prepare an isolated Terraform state boundary for the identity architecture befor
 
 ## Status
 
-Planning only. No Terraform configuration or Azure resources have been created by this stack.
+Scaffold prepared: provider settings, input variables, metadata-only data lookup and implementation placeholders are present. No managed resource has been declared or deployed.
+
+The bootstrap initially uses local state, which must be protected and backed up. No remote backend is configured here until the independent state boundary is ready. The shared storage account and its existing container remain owned by Project 01.
+
+Copy the example variables to an ignored local terraform.tfvars file and explicitly select the approved state writer. The storage account ID is exposed to the resource implementation as local.state_storage_account_id. Complete main.tf, rbac.tf and outputs.tf before deployment.
