@@ -8,6 +8,7 @@ permissions: {}
 jobs:
   verify-oidc:
     if: github.ref == 'refs/heads/main'
+    environment: zt-lab
     runs-on: ubuntu-latest
     permissions:
       id-token: write
