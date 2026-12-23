@@ -10,12 +10,18 @@ This root prepares `azuread_conditional_access_policy.pilot_mfa` in `pilot_mfa.t
 | `client_app_types` | `all` for the targeted group and application |
 | `built_in_controls` | `mfa` |
 
+## Emergency access targeting group
+
+Set the optional variable `emergency_access_member_object_ids` locally to the object IDs of the two verified cloud-only emergency accounts. The configuration creates `grp-zt-emergency-access` with these two direct members. The group is a security group with role assignability and mail disabled. A fresh lab can omit the variable until the accounts have been verified. In an existing deployment, retain the input so Terraform preserves ownership of the group.
+
+Review the first plan for exactly one group addition. The emergency group provides a target for the authentication methods policy. Account activation, authentication-method enrollment and emergency role assignment are operator-managed. See the [preflight evidence](../../../evidence/T-06-pilot-mfa/08-emergency-passkey-preflight.md).
+
 ## Reproduce the plan
 
 1. Deploy the foundation and verify the lab enterprise application and its group assignment. Review the pilot group's direct and transitive members before each apply. Keep administrators and emergency accounts outside the pilot population.
 2. Authenticate Azure CLI in the intended lab tenant. The operator requires access to the state container and a supported Entra role for policy creation. For a live rollout, verify emergency recovery readiness before permitting an enforcement change.
 3. Copy `backend.hcl.example` to ignored `backend.hcl`. Reuse the approved private identity state container with the dedicated key `03-conditional-access.terraform.tfstate`. Copy `terraform.tfvars.example` to ignored `terraform.tfvars`. Use the pilot group object ID from the foundation `security_groups` output and the lab app's Application (client) ID from its registration. This root does not read the foundation state.
-4. Run `terraform init -reconfigure -backend-config=backend.hcl`, `terraform fmt -check`, `terraform validate` and `terraform plan -input=false -detailed-exitcode`. Review the plan before any apply. A first deployment should create exactly the policy above. Recheck that the scope is one group and one application, with the Report-only state and MFA as the sole grant control.
+4. Run `terraform init -reconfigure -backend-config=backend.hcl`, `terraform fmt -check`, `terraform validate` and `terraform plan -input=false -detailed-exitcode`. Review the plan before any apply. A first deployment with the optional emergency group input omitted should create exactly the policy above. When deploying the emergency group into an existing policy state, verify a single group addition in the plan. Recheck that the scope is one group and one application, with the Report-only state and MFA as the sole grant control.
 
 ## Validation after an approved apply
 

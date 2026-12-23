@@ -8,7 +8,7 @@ data "azuread_service_principal" "lab" {
 
 resource "azuread_conditional_access_policy" "pilot_mfa" {
   display_name = "CA-ReportOnly-Pilot-Require-MFA-Pilot-Lab"
-  state        = "enabledForReportingButNotEnforced"
+  state        = var.pilot_mfa_enforced ? "enabled" : "enabledForReportingButNotEnforced"
 
   conditions {
     client_app_types = ["all"]

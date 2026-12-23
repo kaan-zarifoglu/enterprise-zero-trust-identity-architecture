@@ -30,3 +30,10 @@ variable "pilot_app_client_id" {
     error_message = "Use the actual application client ID of app-zt-mfa-pilot-lab."
   }
 }
+
+variable "pilot_mfa_enforced" {
+  description = "Enable enforcement for the scoped lab MFA pilot."
+  type        = bool
+  default     = false
+  nullable    = false
+}
