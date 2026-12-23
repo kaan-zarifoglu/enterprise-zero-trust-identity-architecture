@@ -1,0 +1,27 @@
+name: Entra workload identity OIDC check
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  verify-oidc:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Sign in to Entra using GitHub OIDC
+        uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2.3.2
+        with:
+          client-id: ${{ vars.ZT_OIDC_CLIENT_ID }}
+          tenant-id: ${{ vars.ZT_OIDC_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Verify workload identity authentication
+        shell: bash
+        run: |
+          test "$(az account show --query user.type -o tsv)" = servicePrincipal
+          az account get-access-token --resource-type arm --output none
+          echo "Entra OIDC sign-in and token acquisition succeeded."
