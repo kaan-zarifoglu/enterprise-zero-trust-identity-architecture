@@ -4,7 +4,7 @@ Each record states its scope, expected outcome, actual outcome and limitations. 
 
 | ID | Subject | Summary |
 | --- | --- | --- |
-| [T-01](T-01-state-backend-isolation/) | State backend boundary | Deployed and idempotent. Effective cross-container isolation unverified |
+| [T-01](T-01-state-backend-isolation/) | State backend boundary | Deployed and idempotent. Container-scoped test user denied on the other container; version restore tested |
 | [T-02](T-02-identity-foundation/) | Identity foundation groups | Pass |
 | [T-03](T-03-pilot-identity-readiness/) | Pilot identity readiness | Account and privilege review. Readiness items followed up in T-04 to T-06 |
 | [T-04](T-04-group-based-licensing/) | Group-based P2 licensing | Pass |

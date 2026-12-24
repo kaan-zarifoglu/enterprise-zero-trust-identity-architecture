@@ -27,7 +27,7 @@ An item is complete only when its implementation and, where applicable, its evid
 - [ ] First monthly access review instance, 2027-01-01 to 2027-01-08
 - [x] Tag write denial without an active PIM activation ([T-07](../evidence/T-07-pim-azure-rbac/))
 - [x] Restore of an older state version ([T-01](../evidence/T-01-state-backend-isolation/06-state-restore-test.md))
-- [ ] Cross-container state isolation
+- [x] Cross-container state isolation for a container-scoped user ([T-01](../evidence/T-01-state-backend-isolation/07-cross-container-access-test.md))
 
 ## Not planned
 

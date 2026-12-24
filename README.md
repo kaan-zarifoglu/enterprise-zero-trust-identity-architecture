@@ -18,7 +18,7 @@ Start with the [architecture overview](docs/architecture/overview.md) or the [di
 
 | Area | What was built and verified | Current state | Evidence |
 | --- | --- | --- | --- |
-| Terraform state | Separate private identity state container with container-scoped role assignment | Deployed. Effective isolation not verified | [T-01](evidence/T-01-state-backend-isolation/) |
+| Terraform state | Separate private identity state container with container-scoped role assignment | Deployed. Denial tested for a container-scoped user; operator account not isolated | [T-01](evidence/T-01-state-backend-isolation/) |
 | Identity foundation | Four security groups with explicit ownership and a dedicated cloud-only pilot user | Deployed | [T-02](evidence/T-02-identity-foundation/), [T-03](evidence/T-03-pilot-identity-readiness/) |
 | Licensing | Group-based Entra ID P2 assignment with inherited provisioning | Deployed | [T-04](evidence/T-04-group-based-licensing/) |
 | Authentication onboarding | Pilot activation and Microsoft Authenticator registration | Completed. Some policy checks partial | [T-05](evidence/T-05-pilot-authentication-onboarding/) |
@@ -51,7 +51,7 @@ Each root has its own state key.
 ## Limitations and open work
 
 - This is a single-pilot lab. Results do not establish tenant-wide enforcement.
-- Effective cross-container state isolation is not verified. State restore was tested [once, for one older version](evidence/T-01-state-backend-isolation/06-state-restore-test.md).
+- Cross-container state isolation was [tested with a container-scoped user](evidence/T-01-state-backend-isolation/07-cross-container-access-test.md); the operator account holds broader roles and is not isolated. State restore was tested [once, for one older version](evidence/T-01-state-backend-isolation/06-state-restore-test.md).
 - The enforced MFA test was satisfied by an existing MFA claim. No new challenge was observed.
 - MFA and device compliance policies are currently Report-only.
 - The emergency access alert is verified on the central management workspace ([T-13](evidence/T-13-central-security-monitoring/)). The earlier alert on a lab workspace was retired after that test.
