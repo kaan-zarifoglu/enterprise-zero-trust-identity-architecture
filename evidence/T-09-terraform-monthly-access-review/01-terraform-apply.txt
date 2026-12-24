@@ -1,0 +1,10 @@
+Stack 05 - Terraform apply evidence
+Date: 2026-12-23 UTC
+Source: captured Terraform terminal output. The review definition ID was redacted.
+
+msgraph_resource.ca_pilot_membership_review: Creating...
+msgraph_resource.ca_pilot_membership_review: Still creating... [00m10s elapsed]
+msgraph_resource.ca_pilot_membership_review: Creation complete after 11s [id=REDACTED]
+Releasing state lock. This may take a few moments...
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
