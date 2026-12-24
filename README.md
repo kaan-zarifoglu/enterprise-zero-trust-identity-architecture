@@ -10,7 +10,9 @@ This project designs and validates a Zero Trust identity architecture for a fict
 
 It builds on the [Enterprise Azure Secure Landing Zone](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone) and reuses its backend storage account with a separate identity state container.
 
-Start with the [architecture overview](docs/architecture/overview.md).
+Start with the [architecture overview](docs/architecture/overview.md) or the [diagram pack](docs/architecture/diagrams/).
+
+![Zero Trust identity overview](docs/architecture/diagrams/01-identity-overview.png)
 
 ## Implemented controls
 

@@ -2,6 +2,10 @@
 
 This lab applies three Zero Trust principles to identity for a fictional enterprise: verify explicitly, use least privilege and assume breach. It runs with one pilot identity. Status and limits of each control are in the [evidence index](../../evidence/).
 
+![Zero Trust identity overview](diagrams/01-identity-overview.png)
+
+The [diagram pack](diagrams/) also covers access decisions, emergency access monitoring, and workload identity with Terraform state.
+
 ## Components
 
 ```mermaid
@@ -30,7 +34,7 @@ flowchart LR
 
     pilot --> groups
     guest --> groups
-    groups --> ca
+    groups -- "pilot group" --> ca
     ca --> app
     review --> groups
     pilot --> pim

@@ -13,14 +13,14 @@ An item is complete only when its implementation and, where applicable, its evid
 - [x] GitHub workload identity federation ([T-11](../evidence/T-11-workload-identity-oidc/))
 - [x] Device trust evaluation in Report-only ([T-12](../evidence/T-12-device-trust/))
 - [x] Emergency sign-in alert on the central workspace ([T-13](../evidence/T-13-central-security-monitoring/))
-- [x] Architecture overview, decision records and risk register
+- [x] Architecture overview, diagram pack, decision records and risk register
 
 ## Before publication
 
-- [ ] Review older screenshots and Git history for identifiers
+- [x] Review older screenshots and Git history for identifiers
 - [ ] Add CI for Terraform format, validation and security scanning
 - [ ] Map controls to a framework such as the Microsoft cloud security benchmark
-- [ ] Tidy working instructions in T-05 and T-06 and scaffold comments in Terraform
+- [x] Tidy working instructions in evidence records and scaffold comments in Terraform
 
 ## Open verification
 
