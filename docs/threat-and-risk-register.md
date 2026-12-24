@@ -6,7 +6,7 @@ Lab assessment as of 2026-12-24. Likelihood and impact are qualitative judgement
 | --- | --- | --- | --- | --- | --- |
 | R-01 | Password theft leads to account takeover | Medium | High | MFA policy tested with enforcement | Policy is Report-only. Enforce after a fresh MFA challenge test |
 | R-02 | Sign-in from an unmanaged device | Medium | Medium | Compliant-device policy evaluated | Report-only. Plan enforcement |
-| R-03 | Standing privilege is abused | Medium | High | PIM eligibility with approval and expiry | Covers one role. Review elevated access noted in T-01 |
+| R-03 | Standing privilege is abused | Medium | High | PIM eligibility with approval and expiry | Covers one role. The operator keeps elevated root-scope access, accepted for this private lab |
 | R-04 | No separation of duties between deployer, approver and reviewer | High | Medium | Separate lab accounts | One person operates them. Needs independent people in production |
 | R-05 | Loss of all administrative access | Low | High | Two emergency accounts with passkeys, recovery drill | Repeat the drill on a schedule |
 | R-06 | Misuse of an emergency account goes unnoticed | Low | High | Severity 1 alert on the central workspace | Depends on a log export configured outside Terraform and on ingestion delay |

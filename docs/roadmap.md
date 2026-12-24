@@ -35,6 +35,6 @@ An item is complete only when its implementation and, where applicable, its evid
 
 ## Possible extensions
 
-- [ ] Authentication methods as code, or remove the empty `02-authentication` root
+- [ ] Authentication methods as code
 - [ ] Recurring review for external identities
 - [ ] Phishing-resistant MFA for privileged activation

@@ -46,7 +46,7 @@ Each root has its own state key.
 | [08-device-trust](terraform/stacks/08-device-trust/) | Device compliance policy (report-only) |
 | [09-security-monitoring](terraform/stacks/09-security-monitoring/) | Emergency access sign-in alert |
 
-`02-authentication` is a placeholder. Authentication method settings were configured and checked manually.
+Authentication method settings were configured and checked manually; no Terraform root manages them.
 
 ## Limitations and open work
 
@@ -56,7 +56,7 @@ Each root has its own state key.
 - MFA and device compliance policies are currently Report-only.
 - The emergency access alert is verified on the central management workspace ([T-13](evidence/T-13-central-security-monitoring/)). The earlier alert on a lab workspace was retired after that test.
 - The alert evaluates a 15-minute window every five minutes, so one sign-in can fire it more than once.
-- The elevated-access warning noted in [T-01](evidence/T-01-state-backend-isolation/) still needs a review.
+- The lab operator keeps elevated root-scope access in this private lab tenant. This is an accepted lab choice and not a production pattern.
 - The [control mapping](docs/control-mapping.md) is a self-assessment of the controls this lab touches, not an audit of the whole benchmark.
 - [Terraform CI](.github/workflows/terraform-ci.yml) runs static checks only: format, validation, misconfiguration and secret scanning. It does not plan or apply, so drift and runtime behaviour are not checked.
 
@@ -67,7 +67,6 @@ Each root has its own state key.
 | [apps/oidc-baseline](apps/oidc-baseline/) | Local ASP.NET Core sign-in app used for the policy tests |
 | [docs](docs/) | Architecture, decision records, control mapping, risk register and roadmap |
 | [terraform](terraform/) | Independently managed Terraform roots |
-| [tests](tests/) | Reserved for validation procedures and queries |
 | [evidence](evidence/) | Dated, sanitised verification records |
 | [scripts](scripts/) | Scoped validation and operational utilities |
 | [.github/workflows](.github/workflows/) | Terraform CI and workload identity OIDC check |

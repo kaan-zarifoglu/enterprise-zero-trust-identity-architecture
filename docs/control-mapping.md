@@ -29,7 +29,7 @@ Benchmark: [privileged access](https://learn.microsoft.com/en-us/security/benchm
 
 | Control | Status | In this lab | Evidence |
 | --- | --- | --- | --- |
-| PA-1 Separate and limit highly privileged/administrative users | Partial | Pilot holds no standing write access on the test scope; two emergency accounts keep permanent Global Administrator. An elevated-access warning is still to be reviewed | [T-01](../evidence/T-01-state-backend-isolation/), [T-06](../evidence/T-06-pilot-mfa/), [T-07](../evidence/T-07-pim-azure-rbac/) |
+| PA-1 Separate and limit highly privileged/administrative users | Partial | Pilot holds no standing write access on the test scope; two emergency accounts keep permanent Global Administrator. The lab operator keeps elevated root-scope access, accepted for this private lab | [T-01](../evidence/T-01-state-backend-isolation/), [T-06](../evidence/T-06-pilot-mfa/), [T-07](../evidence/T-07-pim-azure-rbac/) |
 | PA-2 Avoid standing access for user accounts and permissions | Demonstrated | PIM eligibility with MFA, justification, approval and expiry, for one role on one resource group | [T-07](../evidence/T-07-pim-azure-rbac/) |
 | PA-3 Manage lifecycle of identities and entitlements | Partial | Group membership and B2B invitation in Terraform; no entitlement management or deprovisioning workflow | [T-02](../evidence/T-02-identity-foundation/), [T-10](../evidence/T-10-b2b-guest-onboarding/) |
 | PA-4 Review and reconcile user access regularly | Partial | One-time review completed; monthly review deployed, first instance due in January 2027 | [T-08](../evidence/T-08-identity-governance-access-review/), [T-09](../evidence/T-09-terraform-monthly-access-review/) |

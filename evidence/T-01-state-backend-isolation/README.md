@@ -16,6 +16,6 @@
 ## Limitations and follow-up
 
 - The state writer is the same authorised lab user as the existing environment. Container-scoped assignment does not establish identity-level isolation where broader existing assignments apply.
-- The IAM screenshot also displays a tenant-level elevated-access warning. Review elevated/root-scope access separately and remove unnecessary assignments after confirming administrative access and recovery arrangements. The screenshot does not establish which user is elevated.
+- The IAM screenshot also displays a tenant-level elevated-access warning. Review elevated/root-scope access separately and remove unnecessary assignments after confirming administrative access and recovery arrangements. The screenshot does not establish which user is elevated. Follow-up 2026-12-24: the lab operator holds this access and keeps it as an accepted choice for this private lab.
 - No soft-delete recovery, operational backend initialisation, or independent live RBAC API readback is claimed.
 - Raw state and sensitive resource and identity identifiers are excluded. The operator-redacted screenshots retain the portfolio owner's display name.
