@@ -10,7 +10,7 @@ Each record states its scope, expected outcome, actual outcome and limitations. 
 | [T-04](T-04-group-based-licensing/) | Group-based P2 licensing | Pass |
 | [T-05](T-05-pilot-authentication-onboarding/) | Authentication onboarding | Activation and registration pass. Two policy checks partial |
 | [T-06](T-06-pilot-mfa/) | Pilot MFA and emergency access | Enforcement, rollback, recovery drill and alert pass. Report-only evaluation partial |
-| [T-07](T-07-pim-azure-rbac/) | PIM for Azure RBAC | Pass. Denial before activation unverified |
+| [T-07](T-07-pim-azure-rbac/) | PIM for Azure RBAC | Pass |
 | [T-08](T-08-identity-governance-access-review/) | One-time access review | Pass |
 | [T-09](T-09-terraform-monthly-access-review/) | Monthly access review in Terraform | Deployment pass. First instance not started at verification |
 | [T-10](T-10-b2b-guest-onboarding/) | B2B guest onboarding | Pass |

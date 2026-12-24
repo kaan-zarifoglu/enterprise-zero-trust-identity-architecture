@@ -1,6 +1,6 @@
 # T-07 - Just-in-time Azure RBAC with PIM
 
-**Result: PASS for deployment, activation policy readback, approved activation and write denial after expiry** (2026-12-23). A direct tag write denial before activation remains unverified.
+**Result: PASS for deployment, activation policy readback, approved activation, write denial after expiry** (2026-12-23) **and write denial without an active activation** (2026-12-24).
 
 ## Objective and scope
 
@@ -25,12 +25,13 @@ Show that the pilot holds no standing write access and can obtain it only for a 
 | Approval and activation | Pass: one provisioned activation confirmed by Azure readback | [Approval form](10-pim-approval-form.png) |
 | Tag write during activation | Pass | [Saved tag](11-pilot-tag-write-active.png) |
 | Tag write after expiry | Pass: `AuthorizationFailed` | [Write denied](12-pilot-tag-write-denied-after-expiry.png) |
+| Tag write while eligible but not activated | Pass: `AuthorizationFailed` | [Write denied](13-pilot-tag-write-denied-before-activation.png) |
 
 Timestamps and observation details are in the [deployment record](07-pim-eligible-assignment.md).
 
 ## Limitations
 
-- No direct tag write attempt before activation was recorded.
+- The write without an active activation was tested after the first activation had ended, not before the first activation.
 - The approver is a second lab account. Independent human approval is not demonstrated.
 - PIM notification delivery was not tested.
 - The test covers one role on one empty resource group.

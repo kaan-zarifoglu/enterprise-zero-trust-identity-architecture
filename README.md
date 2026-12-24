@@ -56,7 +56,6 @@ Each root has its own state key.
 - MFA and device compliance policies are currently Report-only.
 - The emergency access alert is verified on the central management workspace ([T-13](evidence/T-13-central-security-monitoring/)). The earlier alert on a lab workspace was retired after that test.
 - The alert evaluates a 15-minute window every five minutes, so one sign-in can fire it more than once.
-- A tag write denial before PIM activation was not tested.
 - The elevated-access warning noted in [T-01](evidence/T-01-state-backend-isolation/) still needs a review.
 - The [control mapping](docs/control-mapping.md) is a self-assessment of the controls this lab touches, not an audit of the whole benchmark.
 - [Terraform CI](.github/workflows/terraform-ci.yml) runs static checks only: format, validation, misconfiguration and secret scanning. It does not plan or apply, so drift and runtime behaviour are not checked.

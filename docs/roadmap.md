@@ -26,7 +26,7 @@ An item is complete only when its implementation and, where applicable, its evid
 
 - [ ] First monthly access review instance, 2027-01-01 to 2027-01-08
 - [ ] Fresh MFA challenge under an enforced policy
-- [ ] Tag write denial before PIM activation
+- [x] Tag write denial without an active PIM activation ([T-07](../evidence/T-07-pim-azure-rbac/))
 - [ ] Cross-container state isolation and state restore
 
 ## Possible extensions
