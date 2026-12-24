@@ -10,6 +10,8 @@ This project designs and validates a Zero Trust identity architecture for a fict
 
 It builds on the [Enterprise Azure Secure Landing Zone](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone) and reuses its backend storage account with a separate identity state container.
 
+Start with the [architecture overview](docs/architecture/overview.md).
+
 ## Implemented controls
 
 | Area | What was built and verified | Current state | Evidence |
@@ -54,7 +56,7 @@ Each root has its own state key.
 - The alert evaluates a 15-minute window every five minutes, so one sign-in can fire it more than once.
 - A tag write denial before PIM activation was not tested.
 - The elevated-access warning noted in [T-01](evidence/T-01-state-backend-isolation/) still needs a review.
-- Architecture diagrams, decision records, a threat and risk register and a control mapping are not written yet.
+- A control mapping is not written yet. See the [roadmap](docs/roadmap.md).
 - CI covers the [OIDC sign-in check](.github/workflows/workload-identity-oidc.yml) only. Terraform validation and security scanning are not automated.
 
 ## Repository layout
@@ -62,7 +64,7 @@ Each root has its own state key.
 | Directory | Purpose |
 | --- | --- |
 | [apps/oidc-baseline](apps/oidc-baseline/) | Local ASP.NET Core sign-in app used for the policy tests |
-| [docs](docs/) | Design documentation (mostly still to be written) |
+| [docs](docs/) | Architecture, decision records, risk register and roadmap |
 | [terraform](terraform/) | Independently managed Terraform roots |
 | [tests](tests/) | Reserved for validation procedures and queries |
 | [evidence](evidence/) | Dated, sanitised verification records |
