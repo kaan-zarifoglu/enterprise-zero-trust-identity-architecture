@@ -6,6 +6,7 @@ provider "registry.terraform.io/microsoft/msgraph" {
   constraints = "0.6.0"
   hashes = [
     "h1:4Aj2nC458tnheteWhot9p5slrEC5UDHNenCMVSTy484=",
+    "h1:VhBqm5+NXmOehaLtZMm+lCEV6bEgmxsgejY1d10vahI=",
     "zh:2a25a1746390cbff51b26ac61cb9445c5e2d9e6a6ccecad827c40dda8181e049",
     "zh:3439e30c9d111fb08fddfd98546fbe4adcfa557e6159772d7d9729b15844aab7",
     "zh:370116fb9b500ad7c8b56e3a013ce48f5c52ed0bedde11a4d907b334e57282e8",
