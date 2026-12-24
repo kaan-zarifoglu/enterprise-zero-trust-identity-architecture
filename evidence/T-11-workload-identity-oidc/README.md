@@ -6,7 +6,7 @@
 
 The project moved to a new repository after its history was cleaned. The federated credential was updated to the new immutable subject (one in-place change, clean follow-up plan), and the identifiers moved from environment variables to environment secrets so that they are masked in logs.
 
-[The workflow run](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/actions/runs/51594698556) on `main` completed successfully at 13:28:18 UTC on 2026-12-24. The [workflow at the tested commit](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/blob/ced907f70cc9bd5c3c96ff415dcd7ab3b3f1956d/.github/workflows/workload-identity-oidc.yml) signed in as the service principal; client and tenant ID appear as `***` in the log.
+[The workflow run](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/actions/runs/51594698556) on `main` completed successfully at 13:28:18 UTC on 2026-12-24. The [workflow at the tested commit](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/blob/227852db1df23d86f183510321586173eff16d95/.github/workflows/workload-identity-oidc.yml) signed in as the service principal; client and tenant ID appear as `***` in the log.
 
 ## Evidence from the initial verification
 
