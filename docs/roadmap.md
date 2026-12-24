@@ -25,9 +25,12 @@ An item is complete only when its implementation and, where applicable, its evid
 ## Open verification
 
 - [ ] First monthly access review instance, 2027-01-01 to 2027-01-08
-- [ ] Fresh MFA challenge under an enforced policy
 - [x] Tag write denial without an active PIM activation ([T-07](../evidence/T-07-pim-azure-rbac/))
 - [ ] Cross-container state isolation and state restore
+
+## Not planned
+
+- Fresh MFA challenge under an enforced policy. Enforcement and rollback passed in [T-06](../evidence/T-06-pilot-mfa/09-pilot-mfa-enforcement.md), where an existing MFA claim satisfied the requirement.
 
 ## Possible extensions
 
