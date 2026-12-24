@@ -1,6 +1,6 @@
 # T-01 - State backend boundary
 
-**Status:** Bootstrap deployed; configuration validation, resource checks and idempotency passed. Effective cross-container access isolation remains unverified.
+**Status:** Bootstrap deployed; configuration validation, resource checks and idempotency passed. An older state version was restored to a test key. Effective cross-container access isolation remains unverified.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
@@ -10,10 +10,11 @@
 | New container role scope and authenticated principal | Passed, local Terraform state and operator-provided portal screenshot (This resource) | [04 state](04-container-scoped-rbac.txt), [04 screenshot](04-container-scoped-rbac.png) |
 | Terraform validation | Passed | [04](04-container-scoped-rbac.txt) |
 | Repeat plan / no-change outcome | Passed, detailed exit code 0 (operator-provided) | [05](05-idempotency-check.txt) |
+| Restore of an older state version to a separate key | Passed, 2026-12-24 | [06](06-state-restore-test.md) |
 
 ## Limitations and follow-up
 
 - The state writer is the same authorised lab user as the existing environment. Container-scoped assignment does not establish identity-level isolation where broader existing assignments apply.
 - The IAM screenshot also displays a tenant-level elevated-access warning. Review elevated/root-scope access separately and remove unnecessary assignments after confirming administrative access and recovery arrangements. The screenshot does not establish which user is elevated.
-- No effective cross-container denial, backup restore, operational backend initialisation, or independent live RBAC API readback is claimed.
+- No effective cross-container denial, soft-delete recovery, operational backend initialisation, or independent live RBAC API readback is claimed.
 - Raw state and sensitive resource and identity identifiers are excluded. The operator-redacted screenshots retain the portfolio owner's display name.

@@ -51,7 +51,7 @@ Each root has its own state key.
 ## Limitations and open work
 
 - This is a single-pilot lab. Results do not establish tenant-wide enforcement.
-- Effective cross-container state isolation and backup restore are not verified.
+- Effective cross-container state isolation is not verified. State restore was tested [once, for one older version](evidence/T-01-state-backend-isolation/06-state-restore-test.md).
 - The enforced MFA test was satisfied by an existing MFA claim. No new challenge was observed.
 - MFA and device compliance policies are currently Report-only.
 - The emergency access alert is verified on the central management workspace ([T-13](evidence/T-13-central-security-monitoring/)). The earlier alert on a lab workspace was retired after that test.

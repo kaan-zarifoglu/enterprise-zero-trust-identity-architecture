@@ -11,7 +11,7 @@ Lab assessment as of 2026-12-24. Likelihood and impact are qualitative judgement
 | R-05 | Loss of all administrative access | Low | High | Two emergency accounts with passkeys, recovery drill | Repeat the drill on a schedule |
 | R-06 | Misuse of an emergency account goes unnoticed | Low | High | Severity 1 alert on the central workspace | Depends on a log export configured outside Terraform and on ingestion delay |
 | R-07 | Sensitive values in Terraform state are read | Low | High | Private container, Entra authentication, storage firewall | Cross-container isolation not verified |
-| R-08 | State is lost or corrupted | Low | High | Separate state keys in the Landing Zone backend | Restore not tested |
+| R-08 | State is lost or corrupted | Low | High | Separate state keys in the Landing Zone backend | Version restore tested to a separate key; soft-delete recovery not tested |
 | R-09 | Guest keeps access after it is no longer needed | Medium | Medium | Explicit group membership | No recurring review of the external group |
 | R-10 | Denied review result is not applied | Medium | Medium | Manual application by design | Define an owner and deadline for applying results |
 | R-11 | Insecure Terraform change reaches the tenant | Medium | High | Manual plan review; CI validation and security scan | CI does not plan or apply, and its rules mainly cover Azure infrastructure |

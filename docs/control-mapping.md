@@ -54,4 +54,4 @@ Benchmark: [devops security](https://learn.microsoft.com/en-us/security/benchmar
 | --- | --- | --- | --- |
 | DS-3 Secure DevOps infrastructure | Partial | Actions pinned to commits, minimal workflow permissions, environment secrets, main-only deployment branch. Off-branch denial not tested | [T-11](../evidence/T-11-workload-identity-oidc/) |
 | DS-4 Integrate static application security testing into DevOps pipeline | Partial | Terraform misconfiguration and secret scanning; no code analysis of the sample app | [CI](../.github/workflows/terraform-ci.yml) |
-| BR-4 Regularly test backup | Not covered | Terraform state restore has not been tested | [T-01](../evidence/T-01-state-backend-isolation/) |
+| BR-4 Regularly test backup | Partial | One older Terraform state version restored to a test key once; no recurring schedule | [T-01](../evidence/T-01-state-backend-isolation/) |
