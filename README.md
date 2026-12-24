@@ -2,24 +2,72 @@
 
 **Microsoft Entra ID · Zero Trust · IAM · Terraform · Identity Governance**
 
-> Independent Cloud Security Engineering portfolio | State bootstrap, identity groups, pilot activation and authentication onboarding, and group-based P2 licensing implemented with scoped verification. Conditional Access enforcement, privileged access and governance workflows remain planned.
+> Independent Cloud Security Engineering portfolio. Identity foundation, pilot MFA, emergency access, just-in-time Azure RBAC, access reviews, B2B onboarding, workload identity federation and device trust evaluation are implemented and tested within a small lab scope. See the [limitations](#limitations-and-open-work).
 
 ## Overview
 
-This project will design and validate a Zero Trust identity architecture for a fictional enterprise, with emphasis on least privilege, secure authentication, Conditional Access, privileged access, identity governance and workload identities.
+This project designs and validates a Zero Trust identity architecture for a fictional enterprise: least privilege, strong authentication, Conditional Access, privileged access, identity governance and workload identities. Each control is backed by a dated [evidence record](evidence/) that states what was tested and what was not.
 
-It builds on the [Enterprise Azure Secure Landing Zone](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone). The lab reuses the existing backend storage account with a separate identity state container. Bootstrap, identity foundation and group-based P2 licensing have scoped evidence; effective cross-container access isolation, backup recovery and enforcement of pilot MFA remain unverified.
+It builds on the [Enterprise Azure Secure Landing Zone](https://github.com/kaan-zarifoglu/enterprise-azure-secure-landing-zone) and reuses its backend storage account with a separate identity state container.
+
+## Implemented controls
+
+| Area | What was built and verified | Current state | Evidence |
+| --- | --- | --- | --- |
+| Terraform state | Separate private identity state container with container-scoped role assignment | Deployed. Effective isolation not verified | [T-01](evidence/T-01-state-backend-isolation/) |
+| Identity foundation | Four security groups with explicit ownership and a dedicated cloud-only pilot user | Deployed | [T-02](evidence/T-02-identity-foundation/), [T-03](evidence/T-03-pilot-identity-readiness/) |
+| Licensing | Group-based Entra ID P2 assignment with inherited provisioning | Deployed | [T-04](evidence/T-04-group-based-licensing/) |
+| Authentication onboarding | Pilot activation and Microsoft Authenticator registration | Completed. Some policy checks partial | [T-05](evidence/T-05-pilot-authentication-onboarding/) |
+| Conditional Access MFA | Policy for one pilot group and one lab app, live enforced sign-in and Terraform rollback | **Report-only** after the test | [T-06](evidence/T-06-pilot-mfa/) |
+| Emergency access | Two emergency accounts with device-bound passkeys, recovery drill, sign-in alert with email delivery | Tested | [T-06.EA](evidence/T-06-pilot-mfa/08-emergency-passkey-preflight.md) |
+| Privileged access | PIM eligibility for Tag Contributor with MFA, approval and one-hour maximum | Tested, including denial after expiry | [T-07](evidence/T-07-pim-azure-rbac/) |
+| Identity governance | One-time access review completed. Monthly review defined in Terraform | First monthly instance starts 2027-01-01 | [T-08](evidence/T-08-identity-governance-access-review/), [T-09](evidence/T-09-terraform-monthly-access-review/) |
+| External identities | B2B guest invitation, redemption and group membership | Deployed | [T-10](evidence/T-10-b2b-guest-onboarding/) |
+| Workload identity | GitHub Actions sign-in to Entra ID with OIDC and no client secret | Passed. No Azure RBAC or Graph application permissions granted by the stack | [T-11](evidence/T-11-workload-identity-oidc/) |
+| Device trust | Compliant-device policy compared on a managed and an unmanaged Windows device | **Report-only** by design | [T-12](evidence/T-12-device-trust/) |
+
+## Terraform roots
+
+Each root has its own state key.
+
+| Root | Purpose |
+| --- | --- |
+| [00-bootstrap](terraform/00-bootstrap/) | State container and access |
+| [01-identity-foundation](terraform/stacks/01-identity-foundation/) | Groups, pilot user, licensing, lab application |
+| [03-conditional-access](terraform/stacks/03-conditional-access/) | Pilot MFA policy and emergency access group |
+| [04-privileged-access](terraform/stacks/04-privileged-access/) | PIM policy and eligible assignment |
+| [05-identity-governance](terraform/stacks/05-identity-governance/) | Monthly access review |
+| [06-external-identities](terraform/stacks/06-external-identities/) | B2B invitation |
+| [07-workload-identities](terraform/stacks/07-workload-identities/) | GitHub federated credential |
+| [08-device-trust](terraform/stacks/08-device-trust/) | Device compliance policy (report-only) |
+| [09-security-monitoring](terraform/stacks/09-security-monitoring/) | Emergency access sign-in alert |
+
+`02-authentication` is a placeholder. Authentication method settings were configured and checked manually.
+
+## Limitations and open work
+
+- This is a single-pilot lab. Results do not establish tenant-wide enforcement.
+- Effective cross-container state isolation and backup restore are not verified.
+- The enforced MFA test was satisfied by an existing MFA claim. No new challenge was observed.
+- MFA and device compliance policies are currently Report-only.
+- The emergency access alert was verified on an existing lab workspace. Moving it to the central management workspace is open until sign-in logs arrive there.
+- The alert evaluates a 15-minute window every five minutes, so one sign-in can fire it more than once.
+- A tag write denial before PIM activation was not tested.
+- The elevated-access warning noted in [T-01](evidence/T-01-state-backend-isolation/) still needs a review.
+- Architecture diagrams, decision records, a threat and risk register and a control mapping are not written yet.
+- CI covers the [OIDC sign-in check](.github/workflows/workload-identity-oidc.yml) only. Terraform validation and security scanning are not automated.
 
 ## Repository layout
 
 | Directory | Purpose |
 | --- | --- |
-| [docs](docs/) | Requirements, architecture, decisions and control traceability |
-| [terraform](terraform/) | Planned independently managed Terraform roots |
-| [tests](tests/) | Security validation procedures and supporting queries |
+| [apps/oidc-baseline](apps/oidc-baseline/) | Local ASP.NET Core sign-in app used for the policy tests |
+| [docs](docs/) | Design documentation (mostly still to be written) |
+| [terraform](terraform/) | Independently managed Terraform roots |
+| [tests](tests/) | Reserved for validation procedures and queries |
 | [evidence](evidence/) | Dated, sanitised verification records |
 | [scripts](scripts/) | Scoped validation and operational utilities |
-| `.github/workflows/` | Reserved for future CI workflows |
+| [.github/workflows](.github/workflows/) | Workload identity OIDC check |
 
 ## Scope and responsible use
 
