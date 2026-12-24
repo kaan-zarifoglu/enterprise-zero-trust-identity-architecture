@@ -8,10 +8,10 @@ The rule runs every five minutes over a fifteen-minute window, so one sign-in ca
 
 | Deployment | State key | Inputs | Status |
 | --- | --- | --- | --- |
-| Existing lab workspace | `09-security-monitoring.terraform.tfstate` | `terraform.tfvars` | Deployed and tested ([T-06.EA](../../../evidence/T-06-pilot-mfa/08-emergency-passkey-preflight.md)) |
+| Existing lab workspace | `09-security-monitoring.terraform.tfstate` | `terraform.tfvars` | Retired 2026-12-24, tested before removal ([T-06.EA](../../../evidence/T-06-pilot-mfa/08-emergency-passkey-preflight.md)) |
 | Central management workspace | `09-security-monitoring-management.terraform.tfstate` | `terraform.tfvars` plus `management.tfvars` | Deployed and tested ([T-13](../../../evidence/T-13-central-security-monitoring/)) |
 
-The central deployment runs in parallel so that emergency access stays monitored until the new alert is verified.
+The central deployment ran in parallel until it was verified. It is now the only active deployment. Always pass `management.tfvars` with its state key: a plan with `terraform.tfvars` alone against the original key would recreate the retired alert.
 
 ## Central deployment
 
@@ -29,7 +29,3 @@ Remove-Item Env:TF_DATA_DIR
 ```
 
 Review the plan before applying. A first deployment adds four resources and changes or destroys none. The subscription needs the `Microsoft.ManagedIdentity` and `Microsoft.AlertsManagement` resource providers registered. Saved plans contain sensitive values and must stay out of Git.
-
-## Retiring the old deployment
-
-Remove the deployment on the existing lab workspace only after every check in T-13 has passed. Review a destroy plan for the original state key first.

@@ -16,7 +16,7 @@ Each record states its scope, expected outcome, actual outcome and limitations. 
 | [T-10](T-10-b2b-guest-onboarding/) | B2B guest onboarding | Pass |
 | [T-11](T-11-workload-identity-oidc/) | GitHub OIDC workload identity | Pass |
 | [T-12](T-12-device-trust/) | Windows device trust | Pass in Report-only. Enforcement not tested |
-| [T-13](T-13-central-security-monitoring/) | Emergency access alert on the central workspace | Pass. Previous alert not yet retired |
+| [T-13](T-13-central-security-monitoring/) | Emergency access alert on the central workspace | Pass. Previous alert retired |
 
 ## Publication rules
 

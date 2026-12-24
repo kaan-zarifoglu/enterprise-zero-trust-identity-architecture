@@ -50,7 +50,7 @@ Each root has its own state key.
 - Effective cross-container state isolation and backup restore are not verified.
 - The enforced MFA test was satisfied by an existing MFA claim. No new challenge was observed.
 - MFA and device compliance policies are currently Report-only.
-- The emergency access alert is verified on the central management workspace ([T-13](evidence/T-13-central-security-monitoring/)). The earlier alert on a lab workspace is not yet retired, so one sign-in raises both.
+- The emergency access alert is verified on the central management workspace ([T-13](evidence/T-13-central-security-monitoring/)). The earlier alert on a lab workspace was retired after that test.
 - The alert evaluates a 15-minute window every five minutes, so one sign-in can fire it more than once.
 - A tag write denial before PIM activation was not tested.
 - The elevated-access warning noted in [T-01](evidence/T-01-state-backend-isolation/) still needs a review.

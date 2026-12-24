@@ -41,4 +41,7 @@ The first apply created the action group and then stopped with `MissingSubscript
 ## Limitations
 
 - One emergency account sign-in was tested.
-- The alert on the previous lab workspace is still active, so one sign-in currently raises both.
+
+## Retirement of the previous alert, 2026-12-24 UTC
+
+After the checks above passed, a reviewed destroy plan for the original state key removed the four resources on the previous lab workspace: alert rule, action group, role assignment and managed identity. The apply reported four destroyed. A following plan of the central deployment showed no changes. The fired-alert capture above was taken before the removal.
