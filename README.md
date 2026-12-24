@@ -59,7 +59,7 @@ Each root has its own state key.
 - A tag write denial before PIM activation was not tested.
 - The elevated-access warning noted in [T-01](evidence/T-01-state-backend-isolation/) still needs a review.
 - A control mapping is not written yet. See the [roadmap](docs/roadmap.md).
-- CI covers the [OIDC sign-in check](.github/workflows/workload-identity-oidc.yml) only. Terraform validation and security scanning are not automated.
+- [Terraform CI](.github/workflows/terraform-ci.yml) runs static checks only: format, validation, misconfiguration and secret scanning. It does not plan or apply, so drift and runtime behaviour are not checked.
 
 ## Repository layout
 
@@ -71,7 +71,7 @@ Each root has its own state key.
 | [tests](tests/) | Reserved for validation procedures and queries |
 | [evidence](evidence/) | Dated, sanitised verification records |
 | [scripts](scripts/) | Scoped validation and operational utilities |
-| [.github/workflows](.github/workflows/) | Workload identity OIDC check |
+| [.github/workflows](.github/workflows/) | Terraform CI and workload identity OIDC check |
 
 ## Scope and responsible use
 
