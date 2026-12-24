@@ -1,8 +1,16 @@
 # T-11 | Workload identity federation
 
-**Closed · Passed on 2026-12-23 UTC.** GitHub Actions authenticated to Microsoft Entra ID from the `zt-lab` environment on `main` without a client secret.
+**Closed · Passed on 2026-12-23 UTC, re-verified on 2026-12-24 UTC.** GitHub Actions authenticated to Microsoft Entra ID from the `zt-lab` environment on `main` without a client secret.
 
-## Current evidence
+## Re-verification in the current repository
+
+The project moved to a new repository after its history was cleaned. The federated credential was updated to the new immutable subject (one in-place change, clean follow-up plan), and the identifiers moved from environment variables to environment secrets so that they are masked in logs.
+
+[The workflow run](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/actions/runs/51594698556) on `main` completed successfully at 13:28:18 UTC on 2026-12-24. The [workflow at the tested commit](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/blob/ced907f70cc9bd5c3c96ff415dcd7ab3b3f1956d/.github/workflows/workload-identity-oidc.yml) signed in as the service principal; client and tenant ID appear as `***` in the log.
+
+## Evidence from the initial verification
+
+The captures and the execution record below were taken on 2026-12-23 in the previous repository, when the identifiers were still stored as variables.
 
 - [Application registration](01-entra-app-registration.png) identifies the existing lab application.
 - [Configuration checks](02-configuration-checks.txt) record the Terraform update, clean follow-up plan, Entra credential and GitHub settings.
@@ -11,9 +19,9 @@
 - [Workflow history](05-github-actions-main-run-2.png) shows the second successful manual run on `main`.
 - [Job output](06-run-2-oidc-token-verification.png) confirms OIDC sign-in and token acquisition in run 2.
 
-## Execution record
+## Execution record (initial verification)
 
-[Run 2](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/actions/runs/51463426110) completed successfully at 23:27:21 UTC. The [workflow at the tested commit](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/blob/d6c8294d5cfdc252d2a42303de446b1670eeea69/.github/workflows/workload-identity-oidc.yml) checked the service principal identity and requested an ARM token with output suppressed.
+Run 2 completed successfully at 23:27:21 UTC. The workflow checked the service principal identity and requested an ARM token with output suppressed.
 
 Selected log lines from job 159034282626 with numeric subject IDs redacted
 
@@ -26,4 +34,4 @@ GitHub restricts deployments to the branch `main`. Entra matches the environment
 
 ## Historical baseline
 
-The [original screenshots](baseline/) document the branch credential, repository variables and [run 1](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/actions/runs/51458886285) before migration. They are retained for comparison only.
+The [original screenshots](baseline/) document the branch credential, repository variables and run 1 before migration. They are retained for comparison only.
