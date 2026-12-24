@@ -16,8 +16,8 @@ jobs:
       - name: Sign in to Entra using GitHub OIDC
         uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2.3.2
         with:
-          client-id: ${{ vars.ZT_OIDC_CLIENT_ID }}
-          tenant-id: ${{ vars.ZT_OIDC_TENANT_ID }}
+          client-id: ${{ secrets.ZT_OIDC_CLIENT_ID }}
+          tenant-id: ${{ secrets.ZT_OIDC_TENANT_ID }}
           allow-no-subscriptions: true
 
       - name: Verify workload identity authentication
