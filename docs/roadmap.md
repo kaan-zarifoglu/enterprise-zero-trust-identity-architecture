@@ -18,7 +18,7 @@ An item is complete only when its implementation and, where applicable, its evid
 ## Before publication
 
 - [x] Review older screenshots and Git history for identifiers
-- [ ] Add CI for Terraform format, validation and security scanning
+- [x] Add CI for Terraform format, validation and security scanning ([workflow](../.github/workflows/terraform-ci.yml))
 - [ ] Map controls to a framework such as the Microsoft cloud security benchmark
 - [x] Tidy working instructions in evidence records and scaffold comments in Terraform
 
