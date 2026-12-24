@@ -56,6 +56,19 @@ variable "pilot_domain_name" {
   }
 }
 
+variable "external_collaboration_guest_object_id" {
+  description = "Object ID of the accepted Stack 06 lab guest to add to grp-zt-external-collaboration."
+  type        = string
+  default     = null
+
+  validation {
+    condition = var.external_collaboration_guest_object_id == null ? true : (
+      can(regex("^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$", var.external_collaboration_guest_object_id))
+    )
+    error_message = "Use an Entra guest object ID in UUID format."
+  }
+}
+
 variable "pilot_usage_location" {
   description = "Actual pilot user usage location as an ISO 3166-1 alpha-2 country code; required before future licence assignment."
   type        = string
@@ -86,5 +99,19 @@ variable "entra_p2_sku_id" {
   validation {
     condition     = can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", var.entra_p2_sku_id)) && var.entra_p2_sku_id != "00000000-0000-0000-0000-000000000000"
     error_message = "Provide the verified P2 product SKU GUID. Syntax validation does not establish product identity or available seats."
+  }
+}
+
+variable "intune_plan_1_sku_id" {
+  description = "SKU ID of the enabled INTUNE_A product in this tenant. Leave null to omit pilot Intune licensing."
+  type        = string
+  default     = null
+
+  validation {
+    condition = var.intune_plan_1_sku_id == null ? true : (
+      can(regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$", var.intune_plan_1_sku_id)) &&
+      var.intune_plan_1_sku_id != "00000000-0000-0000-0000-000000000000"
+    )
+    error_message = "Use the INTUNE_A SKU ID of an enabled subscription in the lab tenant."
   }
 }

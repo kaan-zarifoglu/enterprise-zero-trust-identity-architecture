@@ -1,0 +1,7 @@
+Stack 01 - External collaboration membership apply
+Date: 2026-12-23 UTC
+Source: terminal output from the verified saved-plan apply.
+
+Checked saved plan: add exactly ZT Lab B2B Guest 01 to grp-zt-external-collaboration.
+Apply complete: 0 added, 1 changed, 0 destroyed.
+Entra direct membership verified at 2026-12-23 22:42:17 UTC: 1 member, ZT Lab B2B Guest 01.

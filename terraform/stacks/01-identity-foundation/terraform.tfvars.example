@@ -9,3 +9,9 @@ pilot_usage_location = "DE" # Example only; use the pilot user's actual usage lo
 
 # Resolve the enabled AAD_PREMIUM_P2 product SKU in the approved tenant.
 entra_p2_sku_id = "00000000-0000-0000-0000-000000000000"
+
+# Optional. Set to the accepted Stack 06 guest's object ID.
+# external_collaboration_guest_object_id = "00000000-0000-0000-0000-000000000000"
+
+# Optional. Set only after confirming an enabled INTUNE_A SKU with an available seat.
+# intune_plan_1_sku_id = "<enabled INTUNE_A SKU ID>"
