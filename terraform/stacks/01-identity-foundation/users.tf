@@ -1,8 +1,5 @@
-# Implement azuread_user.pilot_employee as the dedicated cloud-only lab user.
-# Use display name ZT Pilot Employee 01 and UPN zt-pilot-01 at the approved managed domain.
-# Create the account disabled; review policy targeting and onboarding before enabling it.
-# Supply the initial password through var.pilot_initial_password; never hardcode it.
-# Group memberships, licences and role assignments are separate reviewed steps.
+# Cloud-only pilot account. The initial password is supplied at runtime and is
+# stored in Terraform state, so access to the state has to be restricted.
 resource "azuread_user" "pilot_employee" {
   display_name            = "ZT Pilot Employee 01"
   user_principal_name     = "zt-pilot-01@${var.pilot_domain_name}"
@@ -12,7 +9,4 @@ resource "azuread_user" "pilot_employee" {
   account_enabled         = true
   force_password_change   = true
   disable_strong_password = false
-
-
-
 }

@@ -17,14 +17,7 @@ After the assignment apply, persisted state and Graph both returned empty collec
 
 The repeat plan used Terraform 1.14.5 and AzureAD provider 3.10.0. The original pilot input was passed in process memory. This record includes no raw output, directory identifiers, raw state or credentials.
 
-## Optional portal screenshots
-
-Open Microsoft Entra admin center → Entra ID → Enterprise apps → All applications → `app-zt-mfa-pilot-lab`.
-
-1. In **Users and groups**, capture the application name and the full assignment list. Keep the `grp-zt-ca-pilot` row, the Group type and the Default Access role visible. Suggested file name `03a-pilot-group-assignment.png`.
-2. In **Properties**, capture **Assignment required? Yes** and **Enabled for users to sign-in? Yes** in the same frame if possible. Suggested file name `03b-assignment-required.png`.
-
-Crop to the relevant pane and redact tenant, client and object IDs, personal identifiers, account details and identifying URL segments before publishing. Retain the application and group display names. If a capture is added, record its UTC capture date and link it here. Screenshot collection is pending.
+## References
 
 - [Microsoft Learn — Manage users and groups assignment](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal)
 - [Microsoft Learn — Restrict application access](https://learn.microsoft.com/en-us/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users)

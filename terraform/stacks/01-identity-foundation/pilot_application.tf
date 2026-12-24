@@ -1,9 +1,5 @@
-# Implement azuread_application.pilot_mfa_lab for the Conditional Access MFA lab.
-# Display name: app-zt-mfa-pilot-lab
-# Sign-in audience: AzureADMyOrg
-# Owner: the authorised lab deployment user resolved by the existing data source.
-# Web sign-in redirect URI: https://localhost:5001/signin-oidc
-# The local app will use Microsoft.Identity.Web and the authorization code flow.
+# Single-tenant lab application for the Conditional Access MFA pilot.
+# The local sample signs in with the authorization code flow.
 resource "azuread_application" "pilot_mfa_lab" {
   display_name     = "app-zt-mfa-pilot-lab"
   sign_in_audience = "AzureADMyOrg"

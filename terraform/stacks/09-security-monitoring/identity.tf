@@ -1,6 +1,4 @@
-# Add azurerm_user_assigned_identity.emergency_access_alert here.
-# Azure name: id-zt-emergency-access-alert.
-# Add azurerm_role_assignment.emergency_access_log_reader in this file.
+# Identity the alert rule uses to query the workspace, limited to Log Analytics Reader.
 resource "azurerm_user_assigned_identity" "emergency_access_alert" {
   name                = "id-zt-emergency-access-alert"
   resource_group_name = var.resource_group_name

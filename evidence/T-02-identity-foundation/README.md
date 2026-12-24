@@ -21,11 +21,9 @@ Verify that the four intended Entra security groups exist with the approved conf
 | T-02.3 | Empty initial membership | Inspect Members for each group. | Zero direct members in every group. | Screenshots 09-12 show the Direct members tab, an empty search field and 0 group members found for all four groups. | PASS |
 | T-02.4 | Terraform idempotency | Run the commands below from the unchanged identity foundation root. | No changes and detailed exit code 0. | Updated screenshot 13 shows the plan invocation, refresh of all four managed groups, No changes and immediately captured exit code 0. | PASS |
 
-## Screenshot capture checklist
+## Screenshot index
 
-Open Microsoft Entra admin center > Identity > Groups > All groups. Select the corresponding group for each screenshot. Keep the group name and relevant properties or counts visible.
-
-| Filename | Group | Required view and visible evidence |
+| Filename | Group | Visible evidence |
 | --- | --- | --- |
 | [01-employees-properties.png](01-employees-properties.png) | `grp-zt-employees` | Overview / Properties: name, description, Security, Assigned, role assignability No. |
 | [02-it-operators-properties.png](02-it-operators-properties.png) | `grp-zt-it-operators` | Same properties. |
@@ -41,7 +39,7 @@ Open Microsoft Entra admin center > Identity > Groups > All groups. Select the c
 | [12-external-collaboration-members.png](12-external-collaboration-members.png) | `grp-zt-external-collaboration` | Same empty-membership check. |
 | [13-idempotency-check.png](13-idempotency-check.png) | All four managed groups | Terminal: Terraform no-change message and captured exit code 0 together. |
 
-If a property is not visible in one view, add a supplementary image such as `01b-employees-properties.png`. Do not infer a passed check from an absent field. All 13 screenshot files are present and were visually reviewed. Screenshots 01-12 support the portal checks. Updated screenshot 13 supports the completed idempotency check with the plan invocation, no-change message and immediately captured exit code together.
+All 13 screenshots were reviewed. Screenshots 01-12 support the portal checks; screenshot 13 shows the plan invocation, no-change message and exit code together.
 
 ## Idempotency procedure
 
@@ -53,7 +51,7 @@ $idempotencyExitCode = $LASTEXITCODE
 Write-Output "Idempotency exit code: $idempotencyExitCode"
 ```
 
-Capture the exit code immediately after Terraform. Exit code 0 means no changes, 1 means an error, and 2 means changes are planned. Investigate any nonzero result before another apply. Do not disable refresh for this check.
+Exit code 0 means no changes, 1 an error and 2 planned changes. The check keeps the default refresh.
 
 ## Evidence review
 
@@ -72,10 +70,7 @@ After the initial screenshot-backed deployment verification, the security_groups
 
 ## Evidence sanitisation
 
-- Redact tenant, subscription, object and client IDs and personal email addresses / UPNs before placing screenshots here.
-- If redacting the owner's display name, use a consistent `[LAB ADMIN]` label. Verify the real identity locally before redaction; public evidence then has reduced identity-verification detail.
-- Preserve group names, property values, counts and relevant command results.
-- Do not commit credentials, raw Terraform state, saved binary plans or local backend / variable files.
+Tenant, subscription, object and client IDs, e-mail addresses and UPNs are redacted. Group names, property values, counts and command results remain visible. Credentials, state, saved plans and local variable files are not committed.
 
 ## Limitations
 
@@ -84,4 +79,3 @@ After the initial screenshot-backed deployment verification, the security_groups
 - Empty membership and correct properties do not prove absence of all external access grants.
 - This check does not validate Conditional Access, PIM, Access Reviews, backup recovery or existing Landing Zone resource drift.
 - Terraform idempotency applies only to resources managed by this root at the time of the test.
-- No control will be marked PASS until its actual result and supporting evidence have been reviewed.

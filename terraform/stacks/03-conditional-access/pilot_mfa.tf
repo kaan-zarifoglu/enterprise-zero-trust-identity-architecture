@@ -1,3 +1,5 @@
+# MFA for the pilot group on the lab application. Report-only unless
+# pilot_mfa_enforced is set.
 data "azuread_group" "pilot" {
   object_id = var.pilot_group_object_id
 }

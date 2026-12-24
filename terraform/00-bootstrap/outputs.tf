@@ -1,5 +1,4 @@
-# Add outputs for the actual deployed state container and required backend
-# configuration after implementing the managed resources. Never output keys.
+# Backend settings used by the operational stacks. Access keys are never exposed.
 output "state_resource_group_name" {
   value = data.azurerm_resources.state.resource_group_name
 }

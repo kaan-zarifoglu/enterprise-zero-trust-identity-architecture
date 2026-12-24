@@ -1,5 +1,4 @@
-# Add azurerm_monitor_action_group.emergency_access here.
-# Azure name: ag-zt-emergency-access.
+# E-mail notification for emergency access sign-ins.
 resource "azurerm_monitor_action_group" "emergency_access" {
   name                = "ag-zt-emergency-access"
   resource_group_name = var.resource_group_name

@@ -1,3 +1,4 @@
+# Eligible (not permanent) assignment that expires after seven days.
 resource "azurerm_pim_eligible_role_assignment" "tag_contributor_operator" {
   scope              = azurerm_resource_group.pim_lab.id
   role_definition_id = data.azurerm_role_definition.tag_contributor.id

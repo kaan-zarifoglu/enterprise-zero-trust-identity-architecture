@@ -1,5 +1,4 @@
-# Add azurerm_monitor_scheduled_query_rules_alert_v2.emergency_access_signin here.
-# Azure name: alert-zt-emergency-access-signin.
+# Fires on any interactive sign-in by one of the emergency access accounts.
 resource "azurerm_monitor_scheduled_query_rules_alert_v2" "emergency_access_signin" {
   name                 = "alert-zt-emergency-access-signin"
   resource_group_name  = var.resource_group_name

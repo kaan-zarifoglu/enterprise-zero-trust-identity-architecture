@@ -1,6 +1,6 @@
 # T-06 - Pilot MFA Enforcement
 
-The objective is to verify that a dedicated Conditional Access policy requires MFA for one pilot identity accessing a selected lab application. The pilot has active Entra ID P2 and registered Microsoft Authenticator. The T-05 follow-up sign-in did not prompt for a push, so enforcement of a dedicated policy remains to be demonstrated.
+The objective is to verify that a dedicated Conditional Access policy requires MFA for one pilot identity accessing a selected lab application. The pilot has active Entra ID P2 and registered Microsoft Authenticator. The T-05 follow-up sign-in did not prompt for a push, so policy evaluation and enforcement are tested separately below.
 
 | Test | Expected evidence | Status |
 | --- | --- | --- |
@@ -13,25 +13,9 @@ The objective is to verify that a dedicated Conditional Access policy requires M
 | T-06.3 Policy evaluation | [Apply, What If, the interactive retry and Audience Reporting](07-report-only-policy.md) are recorded. The portal shows Report-only: Success. Graph beta confirms that the evaluated audience was the lab app, while the event resource label was Microsoft Graph. Graph returned no per-policy rows. | PARTIAL |
 | T-06.4 Enforcement and rollback | [Enforcement and rollback evidence](09-pilot-mfa-enforcement.md) records the successful live pilot sign-in, policy Success with an existing MFA claim, and the Microsoft Graph What If control. Terraform restored Report-only with one in-place change. Azure CLI verified the resulting policy and the refreshed repeat plan returned no changes and exit 0. | PASS |
 
-## First Terraform change
+## Membership change
 
-In groups.tf, keep membership management on azuread_group.security_groups. Use the existing ca_pilot key to set exactly the managed pilot user's object ID for that instance and retain the empty member sets for the other three instances. The expected plan changes only members for azuread_group.security_groups["ca_pilot"] in place. Review the plan before apply.
-
-## Policy design checkpoint
-
-Select a lab application available to the pilot where an existing MFA requirement will not obscure attribution. Verify administrative and emergency identities remain outside the scope. Prepare a dedicated Report-only policy after enrolment. Assess which policy applied and how MFA was satisfied from the sign-in record. A push prompt alone is insufficient proof, and a valid MFA claim may already satisfy the grant.
-
-## Membership deployment checkpoint
-
-The post-apply Graph readback confirmed one direct member of grp-zt-ca-pilot, the intended pilot. The pilot is enabled and has the P2 SKU. Identifiers were compared locally. No new MFA policy has been applied.
-
-Run the sanitised repeat-plan helper from the identity foundation root with the original Terraform password input:
-
-```powershell
-& ..\..\..\scripts\Invoke-IdentityIdempotencyCheck.ps1 -EvidenceFolder T-06-pilot-mfa -ReportName 01-ca-pilot-membership-idempotency.txt
-```
-
-Record zero planned changes and exit code 0. For the next policy step, use a dedicated lab application or one already available to the pilot where an existing MFA requirement does not obscure attribution. Azure management and admin portals can have Microsoft-mandated MFA independently of the new Conditional Access policy.
+The pilot was added through `azuread_group.security_groups["ca_pilot"]`; the other groups stayed empty. A Graph readback confirmed the single direct member. No MFA policy had been applied at that point.
 
 ## Membership evidence and application selection
 
@@ -39,14 +23,14 @@ The operator-run [membership idempotency report](01-ca-pilot-membership-idempote
 
 A read-only Graph inventory returned zero app-role assignments for the pilot and zero across both of its current transitive groups. These checks cover app-role assignments. Some applications allow sign-in without explicit assignment.
 
-If no existing lab app is already approved for this scenario, use a dedicated single-tenant interactive Entra web application for the pilot. Establish a successful baseline sign-in for the pilot and confirm the token's resource appears in the sign-in log and the Conditional Access resource selector. Use an approved test identity outside the CA group for the negative What If scenario. Keep any application credentials in local private configuration. Browser sign-in validation must use a supported identity library and record only the policy decision and authentication method in public evidence.
+A dedicated single-tenant web application was chosen, so that existing MFA requirements on other resources do not obscure which policy applied.
 
 Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
 
 ## Dedicated lab application
 
-The single-tenant registration `app-zt-mfa-pilot-lab` and its service principal are deployed in the lab tenant. Both have the lab deployment identity as their sole owner. The Web redirect URI is https://localhost:5001/signin-oidc. The planned local ASP.NET Core sample will use Microsoft.Identity.Web for OpenID Connect authorization code sign-in.
+The single-tenant registration `app-zt-mfa-pilot-lab` and its service principal are deployed in the lab tenant. Both have the lab deployment identity as their sole owner. The Web redirect URI is https://localhost:5001/signin-oidc. The local ASP.NET Core sample uses Microsoft.Identity.Web for OpenID Connect authorization code sign-in.
 
-The enterprise application requires assignment. The [initial service principal readback](02-service-principal.md) found zero incoming assignments. The [pilot group deployment](03-pilot-app-assignment.md) then verified one assignment granting Default Access to `grp-zt-ca-pilot`. The [local baseline app](../../apps/oidc-baseline/README.md) uses a tenant-specific authorization code challenge over trusted loopback HTTPS, S256 PKCE, the registered Web callback and only the `openid` and `profile` scopes. The initial attempt required [pilot-only consent](04-oidc-baseline.md). Graph confirmed the [successful interactive retry and credential cleanup](05-oidc-baseline-sign-in.md). Keep application credentials out of Terraform, public evidence and Git.
+The enterprise application requires assignment. The [initial service principal readback](02-service-principal.md) found zero incoming assignments. The [pilot group deployment](03-pilot-app-assignment.md) then verified one assignment granting Default Access to `grp-zt-ca-pilot`. The [local baseline app](../../apps/oidc-baseline/README.md) uses a tenant-specific authorization code challenge over trusted loopback HTTPS, S256 PKCE, the registered Web callback and only the `openid` and `profile` scopes. The initial attempt required [pilot-only consent](04-oidc-baseline.md). Graph confirmed the [successful interactive retry and credential cleanup](05-oidc-baseline-sign-in.md). Application credentials are kept out of Terraform, evidence and Git.
 
 Microsoft web application quickstart: https://learn.microsoft.com/en-us/entra/msidweb/getting-started/quickstart-webapp

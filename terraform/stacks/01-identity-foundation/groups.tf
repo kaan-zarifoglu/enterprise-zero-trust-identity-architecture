@@ -1,4 +1,5 @@
-# Implement the ordinary Entra security groups using the stable input map.
+# Security groups for identity populations and policy targeting.
+# Terraform owns the complete member list of each group.
 resource "azuread_group" "security_groups" {
   for_each           = var.security_groups
   display_name       = each.value.display_name

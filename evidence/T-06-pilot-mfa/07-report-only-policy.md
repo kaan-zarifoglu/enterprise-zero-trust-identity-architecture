@@ -52,17 +52,14 @@ The local app was stopped after the test. Graph accepted removal of the temporar
 
 ## Portal captures
 
-Open **Entra ID → Monitoring & health → Sign-in logs → User sign-ins (interactive)**. Find the successful event for the pilot and lab application at 18:46:41 UTC on 2026-12-22. Use the same event for both portal captures. Check **Report-only** for `CA-ReportOnly-Pilot-Require-MFA-Pilot-Lab` and record its actual result or absence from the view.
-
-| Suggested screenshot | What to keep visible |
+| Screenshot | Visible evidence |
 | --- | --- |
 | [07a-report-only-policy-state.png](07a-report-only-policy-state.png) | Reviewed policy list crop. The full policy name and Report-only state are visible. |
 | [07b-report-only-sign-in-basic-info.png](07b-report-only-sign-in-basic-info.png) | Reviewed **Basic info** crop. The timestamp and successful outcome match the Graph event. |
-| `07b-report-only-sign-in-resource.png` | Optional additional **Basic info** crop. Scroll to the lab client application and Microsoft Graph resource fields in the same event. |
 | [07c-report-only-sign-in-evaluation.png](07c-report-only-sign-in-evaluation.png) | Reviewed portal crop. **Report-only: Success** is visible. The event and target resource cannot be confirmed from this crop. |
 | [07d-report-only-policy-details.png](07d-report-only-policy-details.png) | Reviewed policy details. Full policy name, Report-only state, **Success**, Microsoft Graph labelled **Matched**, and grant control **Satisfied**. Account and network values are masked. |
 
-Review and redact UPNs, IDs, IP addresses, location, device data, unrelated policy names and browser URL identifiers before publishing. Report-only evaluates a policy without enforcing it. A token claim or sign-in success alone does not demonstrate a fresh MFA challenge.
+Identifiers, IP address, location and device data are redacted. Report-only evaluates a policy without enforcing it, and a token claim or successful sign-in alone does not demonstrate a fresh MFA challenge.
 
 - [Microsoft Learn — Conditional Access What If](https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool)
 - [Microsoft Learn — Report-only evaluation](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only)

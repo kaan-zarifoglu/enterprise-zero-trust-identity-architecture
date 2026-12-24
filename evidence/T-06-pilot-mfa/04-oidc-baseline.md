@@ -11,7 +11,7 @@ On 2026-12-22, the local app completed its HTTPS and OIDC challenge checks. Micr
 
 The scoped Graph sign-in query returned zero records for the application and pilot in the preceding 60 minutes at verification time. The exact Entra error code remains unverified.
 
-The operator-provided capture shows the Entra approval dialog. Retain the source capture privately because the account name is partly visible. For a public support capture, mask the complete account line and retain the app name and approval message. Keep successful baseline evidence separate after the consent issue is resolved.
+The operator-provided capture shows the Entra approval dialog. The source capture is retained privately because the account name is partly visible.
 
 The lab application requires assignment. Microsoft documents that Entra disables user consent when an application requires assignment. The OIDC scopes requested by this app are hosted on Microsoft Graph and are subject to consent. Any consent change requires review of the exact app, scope and audience.
 

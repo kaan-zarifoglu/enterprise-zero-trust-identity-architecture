@@ -44,7 +44,7 @@ The pilot is a direct member. Nested groups do not provide group-based licence i
 | [07a-pilot-inherited-p2-readback.txt](07a-pilot-inherited-p2-readback.txt) | Exact pilot membership, group-source match, Active P2 and successful relevant plans; account disabled. |
 | [08-group-licensing-idempotency.txt](08-group-licensing-idempotency.txt) | Final sanitised JSON-UI plan evidence, Terraform 1.14.4, exit 0, zero changes, Result PASS. |
 
-Portal captures 06-license-group-pilot-membership.png and 07-pilot-inherited-p2-license.png may supplement the Graph evidence but are not required to repeat checks already supported by 07a. The final 08 text report replaces the previously planned PNG. Earlier screenshots remain historical evidence and are not overwritten.
+Membership and inherited licensing are evidenced by Graph readbacks rather than additional portal screenshots.
 
 ## Verification method and provenance
 
@@ -60,7 +60,7 @@ The operator ran scripts/Invoke-IdentityIdempotencyCheck.ps1 with the private in
 - The helper report is a normal speculative plan outcome for this root at execution time. It does not prove unrelated stack correctness, licence removal behaviour or effective access.
 - Membership removal/licence revocation, exhaustion handling and production operational monitoring have not been tested. Another assignment path could retain a user's entitlement after removal from this group.
 - The API returned the literal error marker None for the Active assignment. It is recorded explicitly; the first null-only interpretation was corrected after reading the actual marker. Group-source matching and relevant service-plan provisioning were independently confirmed.
-- Redact actual tenant, subscription, object and client IDs and personal UPNs. Do not publish credentials, state, binary plans or local input/backend files.
+- Tenant, subscription, object and client IDs and UPNs are redacted. Credentials, state, plans and local input files are not published.
 
 ## References
 

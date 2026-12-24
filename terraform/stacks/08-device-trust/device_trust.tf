@@ -1,3 +1,4 @@
+# Compliant-device requirement for Windows sign-ins, deliberately Report-only.
 data "azuread_group" "pilot" {
   object_id = var.pilot_group_object_id
 }

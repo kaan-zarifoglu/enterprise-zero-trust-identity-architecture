@@ -4,14 +4,12 @@
 
 Prepare an isolated Terraform state boundary for the identity architecture before initialising any operational root.
 
-## Proposed lab design
+## Design
 
-- Review the existing Landing Zone management subscription, storage account, network restrictions, recovery settings and access assignments.
-- Prefer reusing the existing storage account with a separate private state container and dedicated state keys for this project, subject to access and lifecycle validation.
-- Reference the existing platform resources as data; do not declare a second Terraform resource for the same storage account or resource group.
-- Use Microsoft Entra ID authentication and least-privilege container-scoped access. Keep the existing platform security controls intact.
-- Decide who owns the new container and its role assignments before deployment. Document bootstrap-state recovery and prevent accidental deletion of shared infrastructure.
-- If the existing backend cannot safely provide the required separation, evaluate a dedicated backend instead.
+- The existing Landing Zone storage account is reused, with a separate private container and dedicated state keys for this project.
+- Existing platform resources are referenced as data and never declared a second time.
+- Access uses Microsoft Entra ID authentication with a role scoped to the new container.
+- This root owns the container and its role assignment; the container is protected against accidental deletion.
 
 ## Acceptance criteria
 

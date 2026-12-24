@@ -17,7 +17,7 @@ For private readiness evidence, review designated recovery accounts in Entra wit
 
 ## Report-only plan
 
-The [Conditional Access root](../../../terraform/stacks/03-conditional-access/README.md) passed formatting and validation. At 18:38:01 UTC, a full plan with normal state locking returned detailed exit code 2 and `1 to add, 0 to change, 0 to destroy`. The only action was creation of `azuread_conditional_access_policy.pilot_mfa`. The checked values included the exact group object ID, exact lab application client ID, MFA as the sole grant control, and `enabledForReportingButNotEnforced`. Identifiers were compared privately.
+The [Conditional Access root](../../terraform/stacks/03-conditional-access/README.md) passed formatting and validation. At 18:38:01 UTC, a full plan with normal state locking returned detailed exit code 2 and `1 to add, 0 to change, 0 to destroy`. The only action was creation of `azuread_conditional_access_policy.pilot_mfa`. The checked values included the exact group object ID, exact lab application client ID, MFA as the sole grant control, and `enabledForReportingButNotEnforced`. Identifiers were compared privately.
 
 The first backend initialization and plan created the dedicated state blob at `03-conditional-access.terraform.tfstate`. Its snapshot contained no resource instances or outputs before and after the locked plan. No policy was applied and no plan file was saved.
 

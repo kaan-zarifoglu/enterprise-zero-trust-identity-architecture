@@ -1,3 +1,4 @@
+# Group for the two emergency access accounts, protected against accidental deletion.
 variable "emergency_access_member_object_ids" {
   description = "Object IDs of the two emergency access accounts. An empty set leaves the group unconfigured for a fresh lab."
   type        = set(string)

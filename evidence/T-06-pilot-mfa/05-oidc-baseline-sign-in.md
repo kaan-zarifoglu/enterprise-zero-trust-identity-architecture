@@ -1,4 +1,4 @@
-# T-06.OIDC — Baseline retry and screenshot checklist
+# T-06.OIDC — Baseline sign-in retry
 
 The operator reported a successful interactive sign-in with the designated pilot after the [pilot-only consent grant](04-oidc-baseline.md). A Microsoft Graph v1.0 read independently confirmed the corresponding successful interactive event by matching the application client ID and pilot object ID privately.
 
@@ -22,18 +22,6 @@ The supplied **Conditional Access** crop shows four visible rows with **Not Appl
 | [05b-oidc-authentication-details.png](05b-oidc-authentication-details.png) | Reviewed. The tab reads **No Authentication Details**. The actual authentication method remains unverified. |
 | [05c-oidc-conditional-access.png](05c-oidc-conditional-access.png) | Reviewed. Policy names are masked and the result column is visible. |
 
-## Capture the matching portal event
-
-Open Microsoft Entra admin center → Entra ID → Monitoring & health → Sign-in logs. Select **User sign-ins (interactive)**. Filter by application `app-zt-mfa-pilot-lab`, the pilot user and 2026-12-22 around 17:59 UTC. Open the **successful** event at 17:59:05 UTC and capture the following views from that same event.
-
-| Priority | Suggested file name | View | Keep visible |
-| --- | --- | --- | --- |
-| Essential | `05a-oidc-sign-in-result.png` | **Basic info** | Application, timestamp and Sign-in status. Note the displayed time zone if it differs from UTC. |
-| Essential | `05b-oidc-authentication-details.png` | **Authentication Details** | Authentication requirement, method and step result. Preserve the relevant header or context. |
-| Optional | `05c-oidc-conditional-access.png` | **Conditional Access** | Statuses relevant to this baseline. Redact unrelated policy names. |
-
-Save only reviewed, redacted images in this folder. Mask the entire account identifier, tenant or directory names that identify the lab owner, all GUIDs, correlation and request IDs, IP address, location, device details and identifying parts of browser URLs. Keep the approved app name, timestamp, outcome and relevant controls.
-
-A screenshot of the local success page is optional. The stopped listener is expected after credential cleanup. The available portal record can be captured without restarting the app.
+## References
 
 [Microsoft Learn — Sign-in log activity details](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-in-log-activity-details)

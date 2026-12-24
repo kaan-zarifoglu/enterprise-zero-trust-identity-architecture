@@ -27,32 +27,9 @@ The simulation has no live sign-in evidence and does not model every authenticat
 | T-05.4 | Verify the actual onboarding flow and registered method. | Graph confirms the account is enabled and shows a recent successful interactive sign-in. The operator confirmed a separate sign-in without TAP, no push and TAP removal. The earlier Security info view confirms registration. | PASS |
 | T-05.5 | Verify Terraform idempotency after activation and onboarding. | The repeat with the original Terraform input records seven refresh completions, zero changes or imports, exit code 0 and PASS. See the final report below. | PASS |
 
-## Portal readback
+## Onboarding procedure
 
-1. Open Entra ID > Authentication methods > Policies. Inspect Microsoft Authenticator and Temporary Access Pass. Record Enabled status, inclusion and exclusion scope, and whether the pilot or its current group is covered.
-2. Open Entra ID > Users > ZT Pilot Employee 01 > Authentication methods. Record the registered method types. A credential or contact detail must never appear in public evidence.
-3. Review Security Defaults and applicable MFA settings before selecting a first-sign-in flow. If using a location-sensitive scenario, re-evaluate What If with the intended sign-in context. Final deployment and sign-in are separate tasks.
-
-Save optional sanitised captures as 01-authentication-method-policy.png and 02-pilot-registered-methods.png. A short sanitised text readback is sufficient for the portal settings. Preserve the existing pilot licence and Conditional Access evidence.
-
-## Pilot activation and first sign-in
-
-Use Microsoft Authenticator as the durable method. Confirm that its allowed mode supports the intended registration, and inspect any exclusions. For a TAP bootstrap, confirm the enabled TAP policy includes the actual pilot through All users or its current licensing group and that no exclusion matches. A tenant-wide Enabled flag alone does not establish pilot eligibility. If TAP coverage is unavailable, review the initial-password registration path before changing method policy scope.
-
-1. In users.tf, the operator changes account_enabled to true in azuread_user.pilot_employee. Run terraform fmt and terraform validate. Review a refreshed plan using the original configured initial-password input. Expect exactly one in-place user update, with only account_enabled changing from false to true. Stop for unexpected changes. The operator runs apply after review.
-2. With the admin session, open the pilot user's Authentication methods page and issue one short-lived, single-use TAP if pilot targeting and policy settings allow it and the operator is ready to register. Treat the displayed code as a credential. Keep it out of Terraform, public evidence, screenshots and chat.
-3. In a separate private browser window, visit https://mysignins.microsoft.com/security-info. Sign in as the pilot with the TAP and register Microsoft Authenticator using the work or school account flow. Follow the portal prompts. Keep the QR code and secrets private.
-4. Sign out and open a fresh pilot session without the TAP. Use the registered method if prompted and record which methods the sign-in logs actually show. Verify any first password change separately, since authenticating with TAP does not replace the pilot's password. The original Terraform input and a later user-managed sign-in password serve different purposes. Do not put a new user-managed password into Terraform to make a plan pass. Check any password-related diff before applying.
-5. Verify the registration in the admin portal. Record only the method type, timestamp and observed sign-in result. An Authenticator registration does not by itself establish MFA enforcement. Delete the TAP once it is no longer needed if it is still listed and record the disposition without recording the credential.
-6. Run the existing sanitised idempotency helper after the activation apply. Use the T-05 evidence folder and the report name below to preserve prior checkpoints.
-
-From the identity foundation root:
-
-```powershell
-& ..\..\..\scripts\Invoke-IdentityIdempotencyCheck.ps1 -EvidenceFolder T-05-pilot-authentication-onboarding -ReportName 03-pilot-activation-idempotency.txt
-```
-
-Record what happens in the actual onboarding flow before marking T-05.4 PASS. The operator retains the admin session during the pilot test. This step covers the pilot account and its methods. The existing Conditional Access baseline remains the starting point for a separate pilot enforcement test.
+The account was enabled through Terraform (`account_enabled` only). Microsoft Authenticator was registered with a short-lived, single-use Temporary Access Pass, which was removed afterwards. A fresh sign-in without the pass confirmed access. Registration alone does not establish MFA enforcement, which is tested in [T-06](../T-06-pilot-mfa/README.md).
 
 ## Activation and registration checkpoint
 

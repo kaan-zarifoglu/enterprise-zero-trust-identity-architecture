@@ -1,3 +1,5 @@
+# Monthly membership review of the pilot group. Decisions are applied manually,
+# because Terraform owns the group membership.
 resource "msgraph_resource" "ca_pilot_membership_review" {
   url           = "identityGovernance/accessReviews/definitions"
   api_version   = "v1.0"

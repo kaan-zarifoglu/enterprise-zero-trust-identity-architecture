@@ -13,7 +13,7 @@
 
 ## Execution record
 
-[Run 2](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/actions/runs/51463426110) completed successfully at 23:27:21 UTC. The [workflow at the tested commit](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/blob/bde2682cd0b371c7d2fcd3798f869e7ba70de474/.github/workflows/workload-identity-oidc.yml) checked the service principal identity and requested an ARM token with output suppressed.
+[Run 2](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/actions/runs/51463426110) completed successfully at 23:27:21 UTC. The [workflow at the tested commit](https://github.com/kaan-zarifoglu/enterprise-zero-trust-identity-architecture/blob/d6c8294d5cfdc252d2a42303de446b1670eeea69/.github/workflows/workload-identity-oidc.yml) checked the service principal identity and requested an ARM token with output suppressed.
 
 Selected log lines from job 159034282626 with numeric subject IDs redacted
 

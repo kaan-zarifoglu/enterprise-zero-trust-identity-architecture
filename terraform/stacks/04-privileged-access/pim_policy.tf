@@ -1,4 +1,4 @@
-# Define azurerm_role_management_policy.tag_contributor for the lab group and require approval.
+# Activation rules: one hour at most, with MFA, justification and approval.
 data "azurerm_role_definition" "tag_contributor" {
   name  = "Tag Contributor"
   scope = azurerm_resource_group.pim_lab.id
