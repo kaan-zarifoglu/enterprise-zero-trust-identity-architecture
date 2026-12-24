@@ -1,0 +1,27 @@
+T-11 | Configuration verification
+Sanitized excerpts and readback summary
+
+Terraform stack 07
+Plan: 0 to add, 1 to change, 0 to destroy.
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+No changes. Your infrastructure matches the configuration.
+Detailed exit code 0
+
+Entra | az ad app federated-credential list
+Count 1
+Name github-main
+Issuer https://token.actions.githubusercontent.com
+Audience api://AzureADTokenExchange
+Subject repo:kaan-zarifoglu@<owner-id>/enterprise-zero-trust-identity-architecture@<repository-id>:environment:zt-lab
+Numeric identifiers redacted. The previous branch subject was replaced in place.
+
+GitHub | deployment branch policy readback
+Environment zt-lab
+custom_branch_policies true
+protected_branches false
+Rules [{"name":"main","type":"branch"}]
+
+GitHub | gh variable list --json name
+Repository []
+Environment zt-lab [{"name":"ZT_OIDC_CLIENT_ID"},{"name":"ZT_OIDC_TENANT_ID"}]
+Values matched before removal of the repository copies.
