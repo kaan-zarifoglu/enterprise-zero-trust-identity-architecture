@@ -14,6 +14,6 @@ Lab assessment as of 2026-12-24. Likelihood and impact are qualitative judgement
 | R-08 | State is lost or corrupted | Low | High | Separate state keys in the Landing Zone backend | Restore not tested |
 | R-09 | Guest keeps access after it is no longer needed | Medium | Medium | Explicit group membership | No recurring review of the external group |
 | R-10 | Denied review result is not applied | Medium | Medium | Manual application by design | Define an owner and deadline for applying results |
-| R-11 | Insecure Terraform change reaches the tenant | Medium | High | Manual plan review | No automated validation or security scan |
+| R-11 | Insecure Terraform change reaches the tenant | Medium | High | Manual plan review; CI validation and security scan | CI does not plan or apply, and its rules mainly cover Azure infrastructure |
 | R-12 | Local Graph certificate on the operator workstation is misused | Low | Medium | Certificate in the user store, temporary export removed after each run | Define rotation and removal |
 | R-13 | Credential leak from CI | Low | High | OIDC federation without client secret | Off-branch denial not tested |
