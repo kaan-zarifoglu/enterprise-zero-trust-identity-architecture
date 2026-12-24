@@ -19,7 +19,7 @@ It builds on the [Enterprise Azure Secure Landing Zone](https://github.com/kaan-
 | Licensing | Group-based Entra ID P2 assignment with inherited provisioning | Deployed | [T-04](evidence/T-04-group-based-licensing/) |
 | Authentication onboarding | Pilot activation and Microsoft Authenticator registration | Completed. Some policy checks partial | [T-05](evidence/T-05-pilot-authentication-onboarding/) |
 | Conditional Access MFA | Policy for one pilot group and one lab app, live enforced sign-in and Terraform rollback | **Report-only** after the test | [T-06](evidence/T-06-pilot-mfa/) |
-| Emergency access | Two emergency accounts with device-bound passkeys, recovery drill, sign-in alert with email delivery | Tested | [T-06.EA](evidence/T-06-pilot-mfa/08-emergency-passkey-preflight.md) |
+| Emergency access | Two emergency accounts with device-bound passkeys, recovery drill, sign-in alert with email delivery | Tested | [T-06.EA](evidence/T-06-pilot-mfa/08-emergency-passkey-preflight.md), [T-13](evidence/T-13-central-security-monitoring/) |
 | Privileged access | PIM eligibility for Tag Contributor with MFA, approval and one-hour maximum | Tested, including denial after expiry | [T-07](evidence/T-07-pim-azure-rbac/) |
 | Identity governance | One-time access review completed. Monthly review defined in Terraform | First monthly instance starts 2027-01-01 | [T-08](evidence/T-08-identity-governance-access-review/), [T-09](evidence/T-09-terraform-monthly-access-review/) |
 | External identities | B2B guest invitation, redemption and group membership | Deployed | [T-10](evidence/T-10-b2b-guest-onboarding/) |
@@ -50,7 +50,7 @@ Each root has its own state key.
 - Effective cross-container state isolation and backup restore are not verified.
 - The enforced MFA test was satisfied by an existing MFA claim. No new challenge was observed.
 - MFA and device compliance policies are currently Report-only.
-- The emergency access alert was verified on an existing lab workspace. Moving it to the central management workspace is open until sign-in logs arrive there.
+- The emergency access alert is verified on the central management workspace ([T-13](evidence/T-13-central-security-monitoring/)). The earlier alert on a lab workspace is not yet retired, so one sign-in raises both.
 - The alert evaluates a 15-minute window every five minutes, so one sign-in can fire it more than once.
 - A tag write denial before PIM activation was not tested.
 - The elevated-access warning noted in [T-01](evidence/T-01-state-backend-isolation/) still needs a review.
